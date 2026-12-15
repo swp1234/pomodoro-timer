@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-timer-v2-harmony26';
+const CACHE_NAME = 'pomodoro-timer-v2-harmony26-viral1';
 const urlsToCache = [
   './',
   './index.html',
