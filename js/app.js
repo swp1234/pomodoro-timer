@@ -794,7 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
 function preserveLanguageLinks() {
   try {
     const lang = (window.i18n && typeof window.i18n.getCurrentLanguage === 'function' ? window.i18n.getCurrentLanguage() : null) || new URLSearchParams(window.location.search).get('lang') || 'ko';
-    document.querySelectorAll('.related-card, a[href^="/stress-check/"], a[href^="/dday-counter/"], a[href^="/work-style/"], a[href^="/detox-timer/"]').forEach(function(a) {
+    document.querySelectorAll('.related-card, a[href^="/stress-check/"], a[href^="/detox-timer/"]').forEach(function(a) {
       const href = a.getAttribute('href');
       if (!href || href.startsWith('/portal/')) return;
       const url = new URL(href, window.location.origin);

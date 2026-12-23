@@ -1377,3 +1377,14 @@ body.light-mode .curated-book-badge {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
 }
+
+/* main centred its overflowing content, which put the timer above the reachable scroll area on phones. */
+body { height: auto; min-height: 100vh; overflow: auto; }
+main { justify-content: flex-start; overflow: visible; }
+[data-domain="rest"] header { background: transparent; border-bottom: 0; }
+[data-domain="rest"] .timer-container > .dx-stage { width: min(72%, 250px); margin: 0 auto -22px; }
+/* The ring's ::after disc was painted over the remaining time. */
+.timer-content { z-index: 1; }
+[data-domain="rest"] .timer-circle::after { background: var(--t-surface); }
+[data-domain="rest"] .timer-stats { background: var(--t-surface); border-color: var(--t-line); }
+[data-domain="rest"] .stat-item { background: transparent; }
