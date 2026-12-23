@@ -110,7 +110,6 @@ class PomodoroTimer {
     document.getElementById('saveCardBtn')?.addEventListener('click', () => this.generateStoryCard());
     document.getElementById('shareTwitterBtn')?.addEventListener('click', () => this.shareOnX());
     document.getElementById('shareUrlBtn')?.addEventListener('click', () => this.copyShareUrl('button'));
-    document.getElementById('share-float-btn')?.addEventListener('click', () => this.shareNativeOrCopy());
 
     // 키보드 단축키
     document.addEventListener('keydown', (e) => {
