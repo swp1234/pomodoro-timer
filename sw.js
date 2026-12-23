@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pomodoro-timer-v4-rest-theme';
+const CACHE_NAME = 'pomodoro-timer-v5-rest-theme';
 const urlsToCache = [
   './',
   './index.html',

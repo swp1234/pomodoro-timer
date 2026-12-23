@@ -162,5 +162,9 @@
     "title": "Stresslevel-Check & 7-Tage-Plan",
     "desc": "Prüfe deine Stressbalance in 5 Bereichen und erstelle deinen privaten 7-Tage-Plan.",
     "cta": "Stresstest starten →"
+  },
+  "head": {
+    "title": "Pomodoro-Timer | DopaBrain",
+    "description": "Produktivitäts-Boost-Timer. Kostenlos im Browser, ohne Anmeldung."
   }
 }

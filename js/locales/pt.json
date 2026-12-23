@@ -162,5 +162,9 @@
     "title": "Teste de Estresse e Plano 7 Dias",
     "desc": "Avalie seu equilíbrio de estresse em 5 áreas e monte um plano gratuito de 7 dias.",
     "cta": "Fazer Teste de Estresse →"
+  },
+  "head": {
+    "title": "Cronômetro Pomodoro | DopaBrain",
+    "description": "Cronômetro de produtividade. Grátis no navegador e sem cadastro."
   }
 }

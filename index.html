@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="description" content="Boost focus and productivity with the free Pomodoro Timer. Customizable work/break intervals, session tracking, and calming sounds. Try free!">
+  <meta name="description" data-i18n="head.description" content="생산성 향상 타이머. 가입 없이 브라우저에서 무료로 이용할 수 있어요.">
     <meta name="dateModified" content="2026-11-15">
   <meta name="theme-color" content="#14233A">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -122,48 +122,8 @@
     gtag('js', new Date());
     gtag('config', 'G-J8GSWM40TV');
   </script>
-  <title>Pomodoro Timer - Free Focus & Productivity Tool | DopaBrain</title>
+  <title data-i18n="head.title">포모도로 타이머 | DopaBrain</title>
     <!-- Schema.org - FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What is the Pomodoro Technique and how does it work?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Developed by Francesco Cirillo in the late 1980s, the Pomodoro Technique is a time-management methodology that divides work into 25-minute focused intervals (called 'pomodoros') separated by short 5-minute rest breaks. After completing four consecutive cycles, you take an extended 15-to-30-minute restorative break."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the cognitive and neuroscientific science behind 25-minute intervals?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The human prefrontal cortex relies on finite dopamine and glucose reserves to maintain continuous selective attention. Working in 25-minute sprints aligns with human ultradian rhythm harmonics (the Basic Rest-Activity Cycle or BRAC identified by physiologist Nathaniel Kleitman), preventing cognitive fatigue, decision fatigue, and attention drift."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I customize interval durations for deep work or study?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. While the standard 25/5 rhythm is ideal for daily task execution, many people adapt the timer to 50 minutes of deep focus followed by a 10-minute break for complex coding, academic writing, or creative design."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is my session history or task data tracked or stored on external servers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Never. All session tracking, daily goal tallies, and productivity statistics are stored 100% locally on your device in your browser's local storage. DopaBrain does not transmit, log, or share your productivity habits with remote servers."
-          }
-        }
-      ]
-    }
-    </script>
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
@@ -172,8 +132,8 @@
   <link rel="stylesheet" id="dopabrain-domains-css" href="/portal/css/domains.css?v=20261223c">
 </head>
 <body>
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">Pomodoro Timer - Free Focus &amp; Productivity Tool</h1>
-  <a href="#main-content" class="skip-link" data-i18n="accessibility.skipToMain">Skip to main content</a>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;" data-i18n="app.title">포모도로 타이머</h1>
+  <a href="#main-content" class="skip-link" data-i18n="accessibility.skipToMain">본문으로 건너뛰기</a>
   <div class="app-loader" id="app-loader">
       <div class="loader-spinner"></div>
   </div>
@@ -181,8 +141,8 @@
   <!-- 헤더 -->
   <header>
     <div class="header-content">
-      <div class="app-title" data-i18n="app.title">Pomodoro Timer</div>
-      <div class="app-subtitle" data-i18n="app.subtitle">생산성 향상 앱</div>
+      <div class="app-title" data-i18n="app.title">포모도로 타이머</div>
+      <div class="app-subtitle" data-i18n="app.subtitle">집중력을 높이는 생산성 도구</div>
     </div>
 
     <div class="header-controls">
@@ -236,15 +196,15 @@
       <div class="timer-stats">
         <div class="stat-item">
           <div class="stat-value" id="cycle-display">1</div>
-          <div class="stat-label" data-i18n="stats.pomodoroCount">사이클</div>
+          <div class="stat-label" data-i18n="stats.pomodoroCount">완료한 포모도로</div>
         </div>
         <div class="stat-item">
           <div class="stat-value" id="completed-display">0</div>
-          <div class="stat-label" data-i18n="stats.completed">완료</div>
+          <div class="stat-label" data-i18n="stats.completed">완료됨</div>
         </div>
         <div class="stat-item">
           <div class="stat-value" id="goal-display">0/8</div>
-          <div class="stat-label" data-i18n="stats.goal">목표</div>
+          <div class="stat-label" data-i18n="stats.goal">오늘의 목표</div>
         </div>
       </div>
 
@@ -264,15 +224,15 @@
     </div>
 
             <section class="next-step-card" id="nextStepCard" aria-label="Stress Level Check & 7-Day Plan">
-            <p class="next-step-label" data-i18n="nextStep.label">Recommended Next Step</p>
+            <p class="next-step-label" data-i18n="nextStep.label">추천 다음 단계</p>
             <div class="next-step-main">
                 <span class="next-step-emoji" aria-hidden="true">⚡</span>
                 <div class="next-step-content">
-                    <h4 class="next-step-title" data-i18n="nextStep.title">Stress Level Check & 7-Day Plan</h4>
-                    <p class="next-step-desc" data-i18n="nextStep.desc">Check your current stress balance across 5 areas and build a private 7-day reset plan.</p>
+                    <h4 class="next-step-title" data-i18n="nextStep.title">스트레스 레벨 테스트 &amp; 7일 플랜</h4>
+                    <p class="next-step-desc" data-i18n="nextStep.desc">5가지 영역의 스트레스 균형을 점검하고 맞춤형 7일 회복 플랜을 받아보세요.</p>
                 </div>
             </div>
-            <a href="/stress-check/?lang=en&amp;start=1&amp;source=pomodoro_timer_result" class="next-step-cta" id="nextStepCta" data-i18n="nextStep.cta">Take Stress Check →</a>
+            <a href="/stress-check/?lang=en&amp;start=1&amp;source=pomodoro_timer_result" class="next-step-cta" id="nextStepCta" data-i18n="nextStep.cta">스트레스 테스트 →</a>
         </section>
 
 <section id="curated-resources-card" class="curated-resources-card" aria-label="Deep Focus Reading" style="max-width:420px;width:100%;margin:20px auto 0;padding:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;box-sizing:border-box;"></section>
@@ -415,7 +375,7 @@
       <div class="stats-section">
         <h3 class="stats-title" data-i18n="stats.thisWeek">이번 주</h3>
         <div class="chart-container">
-          <div class="chart-title" data-i18n="stats.pomodoroCount">일별 완료 포모도로</div>
+          <div class="chart-title" data-i18n="stats.pomodoroCount">완료한 포모도로</div>
           <div class="chart-bars">
             <div class="chart-bar" data-value="0"></div>
             <div class="chart-bar" data-value="0"></div>
@@ -426,18 +386,18 @@
             <div class="chart-bar" data-value="0"></div>
           </div>
           <div class="chart-labels">
-            <span data-i18n="days.mon">Mon</span>
-            <span data-i18n="days.tue">Tue</span>
-            <span data-i18n="days.wed">Wed</span>
-            <span data-i18n="days.thu">Thu</span>
-            <span data-i18n="days.fri">Fri</span>
-            <span data-i18n="days.sat">Sat</span>
-            <span data-i18n="days.sun">Sun</span>
+            <span data-i18n="days.mon">월</span>
+            <span data-i18n="days.tue">화</span>
+            <span data-i18n="days.wed">수</span>
+            <span data-i18n="days.thu">목</span>
+            <span data-i18n="days.fri">금</span>
+            <span data-i18n="days.sat">토</span>
+            <span data-i18n="days.sun">일</span>
           </div>
         </div>
       </div>
 
-      <button class="btn btn-secondary modal-close" style="width: 100%;" data-i18n="buttons.exit">닫기</button>
+      <button class="btn btn-secondary modal-close" style="width: 100%;" data-i18n="buttons.exit">나가기</button>
     </div>
   </div>
 
@@ -460,7 +420,7 @@
 
       <div style="display: flex; gap: 12px;">
         <button id="goal-save" class="btn btn-primary" style="flex: 1;" data-i18n="goals.save">저장</button>
-        <button class="btn btn-secondary modal-close" style="flex: 1;" data-i18n="buttons.exit">취소</button>
+        <button class="btn btn-secondary modal-close" style="flex: 1;" data-i18n="buttons.exit">나가기</button>
       </div>
     </div>
   </div>
@@ -511,50 +471,50 @@
     <!-- Scientific Productivity Guide & FAQ Section -->
     <section class="about-section" style="max-width:420px;margin:24px auto 16px;padding:0 12px;box-sizing:border-box;">
       <details class="about-test faq-accordion" open style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;text-align:left;">
-        <summary data-i18n="about.summaryTitle" style="min-height:48px;padding:14px 18px;color:#00b894;cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;touch-action:manipulation;">About the Pomodoro Technique: Science, Ultradian Cycles & FAQ</summary>
+        <summary data-i18n="about.summaryTitle" style="min-height:48px;padding:14px 18px;color:#00b894;cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;touch-action:manipulation;">포모도로 집중 과학 가이드: 울트라디안 리듬 &amp; FAQ</summary>
         <div class="about-content faq-content" style="padding:0 18px 20px;box-sizing:border-box;">
-          <p data-i18n="about.methodDesc" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">The Pomodoro Technique is an evidence-backed time-management method created by Francesco Cirillo. It organizes focused effort into structured 25-minute work sprints separated by 5-minute cognitive rest intervals.</p>
-          <p class="about-note" data-i18n="about.boundary" style="font-size:12px;font-style:italic;color:#94a3b8;border-left:3px solid #00b894;padding-left:10px;margin:12px 0 16px;line-height:1.6;">Productivity Note: This timer is an educational tool designed to support cognitive pacing and sustainable focus. Adapt session intervals to fit your personal workflow and energy levels.</p>
+          <p data-i18n="about.methodDesc" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">포모도로 기법(Pomodoro Technique)은 프란체스코 치릴로가 고안한 과학적 시간 관리법으로, 25분의 고도 집중과 5분의 인지 휴식을 주기적으로 반복합니다.</p>
+          <p class="about-note" data-i18n="about.boundary" style="font-size:12px;font-style:italic;color:#94a3b8;border-left:3px solid #00b894;padding-left:10px;margin:12px 0 16px;line-height:1.6;">생산성 안내: 본 타이머는 인지 피로를 줄이고 지속 가능한 집중 습관을 돕는 교육용 도구입니다. 개인의 컨디션에 맞춰 집중 시간을 조절하세요.</p>
 
-          <h3 class="about-heading" data-i18n="about.benefitsHeading" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #00b894;padding-left:8px;">Core Principles of Structured Focus</h3>
+          <h3 class="about-heading" data-i18n="about.benefitsHeading" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #00b894;padding-left:8px;">구조화된 집중의 3대 핵심 원칙</h3>
           <ul class="about-list" style="list-style:none;padding:0;margin:0 0 16px;">
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule25">25-Minute Work Sprint:</strong> <span data-i18n="about.desc25">Singular focus on a single task without multitasking or notification interruptions.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule5">5-Minute Brain Rest:</strong> <span data-i18n="about.desc5">Step away from screens, stretch, and allow dopamine reserves in the prefrontal cortex to replenish.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule4Cycles">4 Cycles & Long Break:</strong> <span data-i18n="about.desc4Cycles">After 4 consecutive pomodoros, take a 15–30 minute break to reset executive attention.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule25">25분 몰입 스프린트:</strong> <span data-i18n="about.desc25">멀티태스킹과 알림을 차단하고 오직 한 가지 핵심 작업에만 주의력을 집중합니다.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule5">5분 뇌 휴식:</strong> <span data-i18n="about.desc5">화면에서 눈을 떼고 가벼운 스트레칭을 통해 전두엽의 도파민과 인지 자원을 재충전합니다.</span></li>
+            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule4Cycles">4세션 완료 후 긴 휴식:</strong> <span data-i18n="about.desc4Cycles">4회 포모도로 완료 후 15~30분의 긴 휴식을 취해 번아웃을 예방합니다.</span></li>
           </ul>
 
-          <h3 class="about-heading faq-heading" data-i18n="about.faqTitle" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #00b894;padding-left:8px;">Frequently Asked Questions</h3>
+          <h3 class="about-heading faq-heading" data-i18n="about.faqTitle" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #00b894;padding-left:8px;">자주 묻는 질문 (FAQ)</h3>
           <div class="faq-section" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq1Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Why is 25 minutes the standard Pomodoro length?</strong>
-              <p class="about-faq-a" data-i18n="about.faq1A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: 25 minutes is brief enough to resist procrastination and distractions while providing enough sustained time to reach a state of productive flow.</p>
+              <strong class="about-faq-q" data-i18n="about.faq1Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: 왜 25분이 표준 포모도로 시간인가요?</strong>
+              <p class="about-faq-a" data-i18n="about.faq1A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: 심리적 시작 장벽을 낮춰 미루는 습관을 방지하고, 주의력이 분산되기 전에 몰입 상태(Flow)를 유지할 수 있는 이상적인 시간대이기 때문입니다.</p>
             </div>
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq2Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: How do ultradian rhythms relate to periodic breaks?</strong>
-              <p class="about-faq-a" data-i18n="about.faq2A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Nathaniel Kleitman's Basic Rest-Activity Cycle (BRAC) shows human energy naturally fluctuates. Scheduled micro-breaks align with these neurological peaks and valleys.</p>
+              <strong class="about-faq-q" data-i18n="about.faq2Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: 울트라디안 리듬(Ultradian Rhythm)과 휴식의 과학적 연관성은?</strong>
+              <p class="about-faq-a" data-i18n="about.faq2A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: 인간의 뇌파는 약 90분 주기의 기본 휴식-활동 주기(BRAC)를 따르며, 주기적인 5분 휴식은 신경 세포의 피로 누적을 효과적으로 방지합니다.</p>
             </div>
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq3Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Can I adjust interval times in settings?</strong>
-              <p class="about-faq-a" data-i18n="about.faq3A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Yes. Use the Settings icon to configure custom work durations, short break times, and long break intervals according to your study or work demands.</p>
+              <strong class="about-faq-q" data-i18n="about.faq3Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: 작업 환경에 맞게 시간을 변경할 수 있나요?</strong>
+              <p class="about-faq-a" data-i18n="about.faq3A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: 가능합니다. 설정 메뉴에서 업무 강도나 학습 스타일에 맞춰 집중 시간(예: 50분)과 휴식 시간을 자유롭게 커스텀할 수 있습니다.</p>
             </div>
             <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq4Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Is my productivity data saved privately?</strong>
-              <p class="about-faq-a" data-i18n="about.faq4A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Always. All session counts, daily streaks, and custom settings remain 100% on your device in local storage. No tracking data is sent to external servers.</p>
+              <strong class="about-faq-q" data-i18n="about.faq4Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: 타이머 기록과 개인 통계가 서버에 전송되나요?</strong>
+              <p class="about-faq-a" data-i18n="about.faq4A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: 절대 전송되지 않습니다. 모든 완료 세션과 통계는 기기의 로컬 저장소(localStorage)에만 안전하게 보관됩니다.</p>
             </div>
           </div>
 
           <div class="about-review-meta" style="font-size:11px;color:#64748b;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
-            <span data-i18n="about.reviewDate">Editorial Review: November 2026</span> • <span data-i18n="about.reviewTeam">DopaBrain editorial</span>
+            <span data-i18n="about.reviewDate">콘텐츠 검수: 2026년 11월</span> • <span data-i18n="about.reviewTeam">DopaBrain 편집</span>
           </div>
         </div>
       </details>
     </section>
 
     <div style="max-width:420px;margin:20px auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
-      <h3 data-i18n="related.title" style="font-size:16px;color:#a0a0b8;margin-bottom:12px;text-align:center;">More to Explore</h3>
+      <h3 data-i18n="related.title" style="font-size:16px;color:#a0a0b8;margin-bottom:12px;text-align:center;">더 많은 콘텐츠</h3>
       <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;">
-        <a href="/stress-check/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">💆</span><span data-i18n="related.stressCheck" style="font-size:12px;font-weight:600;color:#a0a0b8;text-align:center;word-break:break-word;">Stress Check</span></a>
-        <a href="/detox-timer/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🧘</span><span data-i18n="related.detoxTimer" style="font-size:12px;font-weight:600;color:#a0a0b8;text-align:center;word-break:break-word;">Detox Timer</span></a>
+        <a href="/stress-check/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">💆</span><span data-i18n="related.stressCheck" style="font-size:12px;font-weight:600;color:#a0a0b8;text-align:center;word-break:break-word;">스트레스 체크</span></a>
+        <a href="/detox-timer/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🧘</span><span data-i18n="related.detoxTimer" style="font-size:12px;font-weight:600;color:#a0a0b8;text-align:center;word-break:break-word;">디톡스 타이머</span></a>
       </div>
     </div>
   <script src="/portal/js/cross-promo.js" defer></script>
@@ -590,5 +550,6 @@
     </script>
     <script src="/portal/js/blog-monetization.js" defer></script>
     <script src="/portal/js/viral-challenge-bar.js" defer></script>
+<script src="/portal/js/app-head.js" defer></script>
 </body>
 </html>
