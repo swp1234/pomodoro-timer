@@ -397,7 +397,7 @@ class PomodoroTimer {
   toggleFocusMode() {
     document.body.classList.toggle('focus-mode');
     this.focusBtn.innerHTML = document.body.classList.contains('focus-mode') ?
-      '↙️' : '⚙️';
+      '↙️' : '🎯';
   }
 
   openGoalModal() {
