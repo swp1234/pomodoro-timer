@@ -114,7 +114,7 @@
     "faq4Q": "Q: 타이머 기록과 개인 통계가 서버에 전송되나요?",
     "faq4A": "A: 절대 전송되지 않습니다. 모든 완료 세션과 통계는 기기의 로컬 저장소(localStorage)에만 안전하게 보관됩니다.",
     "reviewDate": "콘텐츠 검수: 2026년 11월",
-    "reviewTeam": "DopaBrain 인지생산성 연구팀"
+    "reviewTeam": "DopaBrain 편집"
   },
   "share": {
     "saveCard": "집중 카드 저장",
