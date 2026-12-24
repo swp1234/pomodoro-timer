@@ -1,9 +1,9 @@
-const CACHE_NAME = 'pomodoro-timer-v9-turtle';
+const CACHE_NAME = 'pomodoro-timer-v10-turtle';
 const SCOPE = '/pomodoro-timer/';
 const ASSETS = [
   SCOPE,
   SCOPE + 'css/style.css?v=20261225',
-  SCOPE + 'js/i18n.js?v=20261225',
+  SCOPE + 'js/i18n.js?v=20261225b',
   SCOPE + 'js/app.js?v=20261225',
   SCOPE + 'manifest.json',
   SCOPE + 'icon-192.svg'
