@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "Minuteur Pomodoro",
-    "subtitle": "Augmentez votre productivité avec des séances de travail concentrées"
-  },
-  "timer": {
-    "work": "Temps de travail",
-    "break": "Temps de pause",
-    "longBreak": "Pause longue",
-    "minutes": "min",
-    "seconds": "sec"
-  },
-  "buttons": {
-    "start": "Commencer",
-    "pause": "Pausiser",
-    "resume": "Reprendre",
-    "reset": "Réinitialiser",
-    "settings": "Paramètres",
-    "stats": "Statistiques",
-    "aiAnalysis": "Aperçu de session",
-    "focus": "Mode focus",
-    "exit": "Quitter"
-  },
-  "settings": {
-    "title": "Paramètres",
-    "workTime": "Temps de travail (minutes)",
-    "breakTime": "Temps de pause (minutes)",
-    "longBreakTime": "Temps de pause longue (minutes)",
-    "cycleCount": "Cycles avant pause longue",
-    "notification": "Activer les notifications",
-    "sound": "Son d'achèvement",
-    "save": "Enregistrer",
-    "cancel": "Annuler"
-  },
-  "days": {
-    "mon": "Lun",
-    "tue": "Mar",
-    "wed": "Mer",
-    "thu": "Jeu",
-    "fri": "Ven",
-    "sat": "Sam",
-    "sun": "Dim"
-  },
-  "stats": {
-    "title": "Statistiques",
-    "today": "Aujourd'hui",
-    "thisWeek": "Cette semaine",
-    "pomodoroCount": "Pomodoros terminés",
-    "totalTime": "Temps de focus total",
-    "averagePerDay": "Moyenne quotidienne",
-    "goal": "Objectif d'aujourd'hui",
-    "completed": "Terminé",
-    "remaining": "Restant",
-    "noData": "Aucune donnée",
-    "total": "Total",
-    "goalTip": "Fixez un objectif pour voir les statistiques de pomodoro mensuelles!"
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "Débloquer premium",
-    "details": "Afficher l'analyse détaillée",
-    "insights": "Insights de productivité",
-    "focus": "Score de focus",
-    "consistency": "Cohérence",
-    "efficiency": "Efficacité",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "Temps de travail terminé!",
-    "breakComplete": "Temps de pause terminé!",
-    "longBreakComplete": "Pause longue terminée!"
-  },
-  "goals": {
-    "title": "Objectif d'aujourd'hui",
-    "setGoal": "Définir un objectif",
-    "targetPomodoros": "Objectif de Pomodoros",
-    "save": "Enregistrer",
-    "progress": "Progression"
-  },
-  "messages": {
-    "cycleComplete": "Vous avez terminé un cycle!",
-    "longBreakTime": "C'est l'heure de la pause longue!",
-    "goalReached": "Objectif atteint! Félicitations!",
-    "offline": "Vous êtes hors ligne"
-  },
-  "related": {
-    "title": "À découvrir",
-    "todoList": "Liste de tâches",
-    "routinePlanner": "Planificateur de routine",
-    "habitTracker": "Suivi des habitudes",
-    "detoxTimer": "Minuteur détox",
-    "stressCheck": "Bilan de Stress",
-    "ddayCounter": "Compte à Rebours D-Day",
-    "workStyle": "Style de Travail"
-  },
-  "about": {
-    "summaryTitle": "Guide Scientifique Pomodoro : Rythmes Ultradiens & FAQ",
-    "methodDesc": "La méthode Pomodoro de Francesco Cirillo cadence le travail intellectuel en blocs de concentration de 25 minutes entrecoupés de 5 minutes de repos.",
-    "boundary": "Conseil de productivité : Cet outil soutient un rythme de travail équilibré. Adaptez les durées selon votre charge mentale.",
-    "benefitsHeading": "Principes Fondamentaux de la Méthode",
-    "rule25": "Sprint de 25 Minutes :",
-    "desc25": "Focus exclusif sur une seule tâche sans distraction numérique.",
-    "rule5": "Pause Cognitive de 5 Minutes :",
-    "desc5": "S'éloigner des écrans pour renouveler l'énergie mentale.",
-    "rule4Cycles": "Grande Pause après 4 Cycles :",
-    "desc4Cycles": "Une pause prolongée de 15 à 30 minutes pour prévenir l'épuisement cognitif.",
-    "faqTitle": "Foire Aux Questions (FAQ)",
-    "faq1Q": "Q: Pourquoi 25 minutes par défaut ?",
-    "faq1A": "A: Cette durée neutralise la procrastination tout en maximisant la phase de flow intellectuel.",
-    "faq2Q": "Q: Quel est l'apport des rythmes ultradiens ?",
-    "faq2A": "A: Les micro-pauses régulières respectent les fluctuations énergétiques naturelles du système nerveux central.",
-    "faq3Q": "Q: Puis-je ajuster les durées de travail ?",
-    "faq3A": "A: Oui, personnalisez les intervalles de travail et de pause via l'icône Paramètres.",
-    "faq4Q": "Q: Mes statistiques sont-elles transmises ?",
-    "faq4A": "A: Jamais. Toutes vos données restent strictement confidentielles sur votre appareil.",
-    "reviewDate": "Revue Éditoriale : Novembre 2026",
-    "reviewTeam": "Rédaction DopaBrain"
-  },
-  "share": {
-    "saveCard": "Enregistrer la carte",
-    "savingCard": "Création...",
-    "savedCard": "Carte enregistrée !",
-    "shareX": "Partager sur X",
-    "shareUrl": "Copier le lien",
-    "copiedUrl": "Lien copié !",
-    "tweetText": "Structurer mes cycles de concentration et pauses avec DopaBrain Pomodoro Timer.",
-    "cardBadge": "DOPABRAIN POMODORO",
-    "cardTitle": "Rythme Focus Pomodoro",
-    "cardSubtitle": "Sprints ciblés & récupération cognitive",
-    "cardFocusRhythm": "Sprint de Concentration",
-    "cardSessionsLabel": "STATUT DU JOUR",
-    "cardGoalLabel": "MODE DE FLUX",
-    "cardCta": "Gratuit sur dopabrain.com/pomodoro-timer"
-  },
-  "curated": {
-    "title": "Lectures sur la concentration",
-    "subtitle": "Ouvrages de référence sur le travail sans distraction et le time-boxing",
-    "badge": "Livre",
-    "affiliateNote": "Contient des liens de recommandation soutenant les outils gratuits DopaBrain.",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "Deep Work : Retrouver la concentration",
-        "author": "Cal Newport",
-        "note": "Principes concrets pour travailler intensément sans fragmentation attentionnelle.",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "La Technique Pomodoro",
-        "author": "Francesco Cirillo",
-        "note": "Le guide fondateur des sprints minutés et pauses réparatrices.",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "Aller au contenu principal"
-  },
-  "nextStep": {
-    "label": "Prochaine étape recommandée",
-    "title": "Test de Stress & Plan 7 Jours",
-    "desc": "Évaluez votre équilibre de stress sur 5 axes et recevez un plan sur 7 jours.",
-    "cta": "Tester mon stress →"
-  },
-  "head": {
-    "title": "Minuteur Pomodoro | DopaBrain",
-    "description": "Minuteur de productivité. Gratuit dans le navigateur, sans inscription."
-  }
+ "meta": {
+  "title": "Minuteur Pomodoro | DopaBrain",
+  "description": "Un minuteur où une tortue avance pendant que vous faites une seule chose."
+ },
+ "app": {
+  "title": "Minuteur Pomodoro",
+  "lead": "Choisissez une seule chose et tenez-vous-y jusqu’à ce que la tortue ait traversé la colline.",
+  "task": "Que voulez-vous faire ? Vous pouvez laisser vide",
+  "start": "Commencer",
+  "pause": "Mettre en pause",
+  "resume": "Reprendre",
+  "stop": "S’arrêter ici",
+  "paused": "En pause",
+  "noise": "Son de fond",
+  "saved": "Votre journal reste dans ce navigateur. Le temps continue même si vous fermez la page."
+ },
+ "run": {
+  "endFocus": "Pause à {time}",
+  "endRest": "Pause jusqu’à {time}",
+  "doneFocus": "{m} minutes de concentration !",
+  "rest": "Se reposer {m} minutes",
+  "skip": "Continuer sans pause",
+  "doneRest": "La pause est finie",
+  "nextFocus": "Lancer la session suivante"
+ },
+ "log": {
+  "today": "Ce que vous avez fait aujourd’hui",
+  "total": "{n} sessions, {m} minutes en tout",
+  "focus": "Concentration",
+  "week": "Minutes de concentration sur 7 jours"
+ },
+ "set": {
+  "title": "Paramètres",
+  "preset": "Concentration et pause (minutes)",
+  "work": "Temps de travail (minutes)",
+  "rest": "Temps de pause (minutes)",
+  "long": "Temps de pause longue (minutes)",
+  "rounds": "Cycles avant pause longue",
+  "notify": "Activer les notifications",
+  "sound": "Son d'achèvement",
+  "auto": "Lancer la suite automatiquement",
+  "awake": "Garder l’écran allumé pendant la session",
+  "blocked": "Les notifications de ce site sont désactivées dans votre navigateur."
+ },
+ "tip": {
+  "title": "À essayer pendant la pause",
+  "list": [
+   "Regardez le point le plus lointain par la fenêtre.",
+   "Levez-vous et roulez les épaules dix fois.",
+   "Buvez lentement un verre d’eau.",
+   "Inspirez en comptant jusqu’à quatre, soufflez jusqu’à six.",
+   "Faites un tour de la pièce.",
+   "Frottez vos mains et posez-les tièdes sur vos yeux.",
+   "Enlevez du bureau une chose inutile.",
+   "Écoutez une chanson que vous aimez."
+  ]
+ },
+ "faq": {
+  "q1": "Faut-il que ce soit 25 minutes ?",
+  "a1": "Non. Francesco Cirillo a choisi 25 minutes en créant la méthode. Si 15 ou 50 vous convient mieux, prenez cette durée.",
+  "q2": "Comment marche la méthode Pomodoro ?",
+  "a2": "Choisissez une tâche et ne faites qu’elle jusqu’à la sonnerie. Faites une courte pause, puis recommencez. Après quatre sessions, reposez-vous plus longtemps."
+ },
+ "share": {
+  "button": "Partager ce minuteur",
+  "copied": "Copié !",
+  "error": "Le lien n’a pas été copié. Copiez l’adresse du navigateur."
+ },
+ "next": {
+  "title": "Pour votre pause",
+  "noise": "Lecteur Bruit Blanc",
+  "noiseLine": "Sons pour la concentration et le sommeil",
+  "tarot": "Lecture de Tarot Quotidienne",
+  "animal": "Test de Personnalité Animale",
+  "detox": "Minuteur Détox Numérique"
+ },
+ "books": {
+  "title": "Lectures sur la concentration",
+  "note": "Contient des liens de recommandation soutenant les outils gratuits DopaBrain.",
+  "list": [
+   {
+    "title": "Deep Work : Retrouver la concentration",
+    "author": "Cal Newport",
+    "line": "Principes concrets pour travailler intensément sans fragmentation attentionnelle."
+   },
+   {
+    "title": "La Technique Pomodoro",
+    "author": "Francesco Cirillo",
+    "line": "Le guide fondateur des sprints minutés et pauses réparatrices."
+   }
+  ]
+ },
+ "ui": {
+  "skip": "Aller au contenu",
+  "theme": "Clair ou sombre",
+  "lang": "Changer de langue",
+  "home": "DopaBrain Accueil"
+ }
 }

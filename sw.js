@@ -1,61 +1,27 @@
-const CACHE_NAME = 'pomodoro-timer-v8-rest-theme';
-const urlsToCache = [
-  './',
-  './index.html',
-  './manifest.json',
-  './css/style.css',
-  './js/app.js',
-  './js/i18n.js',
-  './js/locales/ko.json',
-  './js/locales/en.json',
-  './js/locales/ja.json',
-  './js/locales/zh.json',
-  './js/locales/es.json',
-  './js/locales/pt.json',
-  './js/locales/id.json',
-  './js/locales/tr.json',
-  './js/locales/de.json',
-  './js/locales/fr.json',
-  './js/locales/hi.json',
-  './js/locales/ru.json'
+const CACHE_NAME = 'pomodoro-timer-v9-turtle';
+const SCOPE = '/pomodoro-timer/';
+const ASSETS = [
+  SCOPE,
+  SCOPE + 'css/style.css?v=20261225',
+  SCOPE + 'js/i18n.js?v=20261225',
+  SCOPE + 'js/app.js?v=20261225',
+  SCOPE + 'manifest.json',
+  SCOPE + 'icon-192.svg'
 ];
-
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(urlsToCache))
-      .catch(() => {})
-  );
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames.map((cacheName) => {
-          if (cacheName.startsWith('pomodoro-timer-') && cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName);
-          }
-        })
-      )
-    ).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const requestUrl = new URL(event.request.url);
-  if (requestUrl.origin !== self.location.origin) return;
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        if (response && response.ok && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+self.addEventListener('install', event => event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())));
+self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('pomodoro-timer-') && key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', event => {
+  const request = event.request, url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE)) return;
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).then(response => {
+      if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(SCOPE, copy)); }
+      return response;
+    }).catch(() => caches.match(SCOPE)));
+    return;
+  }
+  event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => {
+    if (response.ok) { const copy = response.clone(); caches.open(CACHE_NAME).then(cache => cache.put(request, copy)); }
+    return response;
+  })));
 });

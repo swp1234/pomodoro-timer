@@ -1,149 +1,44 @@
+// Loads one of the 12 locale files and fills [data-i18n] and [data-i18n-aria-label] and [data-i18n-placeholder].
 class I18n {
   constructor() {
+    this.supportedLanguages = ["ko", "en", "zh", "hi", "ru", "ja", "es", "pt", "id", "tr", "de", "fr"];
     this.translations = {};
-    this.supportedLanguages = ['ko', 'en', 'ja', 'zh', 'es', 'pt', 'id', 'tr', 'de', 'fr', 'hi', 'ru'];
     this.currentLang = this.detectLanguage();
-    document.documentElement.lang = this.currentLang;
-    this.initialized = false;
   }
-
   detectLanguage() {
-    try {
-      const params = new URLSearchParams(window.location.search || '');
-      const urlLang = params.get('lang');
-      if (urlLang && this.supportedLanguages.includes(urlLang)) {
-        return urlLang;
-      }
-    } catch (error) {}
-
-    // localStorage에서 저장된 언어 확인
-    const saved = localStorage.getItem('appLanguage');
-    if (saved && this.supportedLanguages.includes(saved)) {
-      return saved;
-    }
-
-    // 브라우저 언어 확인
-    const browserLang = navigator.language.split('-')[0];
-    if (this.supportedLanguages.includes(browserLang)) {
-      return browserLang;
-    }
-
-    // 기본값: 한국어
-    return 'ko';
+    const wanted = [new URLSearchParams(location.search).get("lang")];
+    try { wanted.push(localStorage.getItem("app_language")); } catch (_) { /* storage is off */ }
+    wanted.push((navigator.language || "en").split("-")[0], "en");
+    return wanted.find(lang => this.supportedLanguages.includes(lang));
   }
-
-  async loadTranslations(lang) {
-    try {
-      const response = await fetch(`js/locales/${lang}.json`);
-      if (!response.ok) throw new Error(`Failed to load ${lang}`);
-      const data = await response.json();
-      this.translations = data;
-      return true;
-    } catch (error) {
-      console.error('Translation loading failed:', error);
-      // 실패 시 영어로 폴백
-      if (lang !== 'en') {
-        return this.loadTranslations('en');
-      }
-      return false;
-    }
+  async load(lang) {
+    if (this.translations[lang]) return;
+    const response = await fetch(`js/locales/${lang}.json?v=20261225`);
+    if (!response.ok) throw new Error(`locale ${lang}`);
+    this.translations[lang] = await response.json();
   }
-
   t(key) {
-    const keys = key.split('.');
-    let value = this.translations;
-
-    for (const k of keys) {
-      if (value && typeof value === 'object' && k in value) {
-        value = value[k];
-      } else {
-        return key; // 키를 찾지 못하면 키 자체 반환
-      }
-    }
-
-    return value;
+    const value = key.split(".").reduce((part, name) => part?.[name], this.translations[this.currentLang]);
+    return value === undefined ? key : value;
   }
-
-  async setLanguage(lang) {
-    if (!this.supportedLanguages.includes(lang)) {
-      console.warn(`Language ${lang} not supported`);
-      return false;
-    }
-
-    const success = await this.loadTranslations(lang);
-    if (success) {
-      this.currentLang = lang;
-      localStorage.setItem('appLanguage', lang);
-      document.documentElement.lang = lang;
-      this.updateUI();
-      return true;
-    }
-    return false;
-  }
-
-  updateUI() {
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-      const key = element.getAttribute('data-i18n');
-      const text = this.t(key);
-      if (!text || text === key) return;
-
-      if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-        if (element.hasAttribute('placeholder')) {
-          element.placeholder = text;
-        }
-      } else {
-        element.textContent = text;
-      }
-    });
-  }
-
-  async initialize() {
-    await this.loadTranslations(this.currentLang);
+  async init() {
+    try { await this.load(this.currentLang); } catch (error) { console.warn("i18n", error); this.currentLang = "en"; await this.load("en"); }
     this.updateUI();
-    this.initialized = true;
   }
-
-  getCurrentLanguage() {
-    return this.currentLang;
+  async setLanguage(lang) {
+    await this.load(lang);
+    this.currentLang = lang;
+    try { localStorage.setItem("app_language", lang); } catch (_) { /* storage is off */ }
+    this.updateUI();
   }
-
-  getLanguageName(lang) {
-    const names = {
-      'ko': '한국어',
-      'en': 'English',
-      'ja': '日本語',
-      'zh': '中文',
-      'es': 'Español',
-      'pt': 'Português',
-      'id': 'Bahasa Indonesia',
-      'tr': 'Türkçe',
-      'de': 'Deutsch',
-      'fr': 'Français',
-      'hi': 'हिन्दी',
-      'ru': 'Русский'
-    };
-    return names[lang] || lang;
+  updateUI() {
+    document.documentElement.lang = this.currentLang;
+    document.querySelectorAll("[data-i18n]").forEach(element => { element.textContent = this.t(element.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(element => element.setAttribute("aria-label", this.t(element.dataset.i18nAriaLabel)));
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => { element.placeholder = this.t(element.dataset.i18nPlaceholder); });
+    document.title = this.t("meta.title");
+    document.querySelector('meta[name="description"]').content = this.t("meta.description");
   }
-
-  getLanguageFlag(lang) {
-    const flags = {
-      'ko': '🇰🇷',
-      'en': '🇺🇸',
-      'ja': '🇯🇵',
-      'zh': '🇨🇳',
-      'es': '🇪🇸',
-      'pt': '🇧🇷',
-      'id': '🇮🇩',
-      'tr': '🇹🇷',
-      'de': '🇩🇪',
-      'fr': '🇫🇷',
-      'hi': '🇮🇳',
-      'ru': '🇷🇺'
-    };
-    return flags[lang] || '🌐';
-  }
+  getCurrentLanguage() { return this.currentLang; }
 }
-
-// 전역 i18n 인스턴스
-const i18n = new I18n();
-window.i18n = i18n;
+window.i18n = new I18n();

@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "Penghitung Waktu Pomodoro",
-    "subtitle": "Tingkatkan produktivitas Anda dengan sesi kerja terfokus"
-  },
-  "timer": {
-    "work": "Waktu kerja",
-    "break": "Waktu istirahat",
-    "longBreak": "Istirahat panjang",
-    "minutes": "mnt",
-    "seconds": "dtk"
-  },
-  "buttons": {
-    "start": "Mulai",
-    "pause": "Jeda",
-    "resume": "Lanjutkan",
-    "reset": "Setel ulang",
-    "settings": "Pengaturan",
-    "stats": "Statistik",
-    "aiAnalysis": "Wawasan Sesi",
-    "focus": "Mode fokus",
-    "exit": "Keluar"
-  },
-  "settings": {
-    "title": "Pengaturan",
-    "workTime": "Waktu kerja (menit)",
-    "breakTime": "Waktu istirahat (menit)",
-    "longBreakTime": "Waktu istirahat panjang (menit)",
-    "cycleCount": "Siklus sebelum istirahat panjang",
-    "notification": "Aktifkan notifikasi",
-    "sound": "Suara penyelesaian",
-    "save": "Simpan",
-    "cancel": "Batal"
-  },
-  "days": {
-    "mon": "Sen",
-    "tue": "Sel",
-    "wed": "Rab",
-    "thu": "Kam",
-    "fri": "Jum",
-    "sat": "Sab",
-    "sun": "Min"
-  },
-  "stats": {
-    "title": "Statistik",
-    "today": "Hari ini",
-    "thisWeek": "Minggu ini",
-    "pomodoroCount": "Pomodoro selesai",
-    "totalTime": "Total waktu fokus",
-    "averagePerDay": "Rata-rata harian",
-    "goal": "Target hari ini",
-    "completed": "Selesai",
-    "remaining": "Tersisa",
-    "noData": "Tidak ada data",
-    "total": "Total",
-    "goalTip": "Atur jumlah target untuk mengelola siklus pomodoro harian Anda."
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "Buka premium",
-    "details": "Lihat analisis detail",
-    "insights": "Wawasan produktivitas",
-    "focus": "Skor fokus",
-    "consistency": "Konsistensi",
-    "efficiency": "Efisiensi",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "Waktu kerja telah berakhir!",
-    "breakComplete": "Waktu istirahat telah berakhir!",
-    "longBreakComplete": "Istirahat panjang telah berakhir!"
-  },
-  "goals": {
-    "title": "Target hari ini",
-    "setGoal": "Tetapkan target",
-    "targetPomodoros": "Target Pomodoro",
-    "save": "Simpan",
-    "progress": "Kemajuan"
-  },
-  "messages": {
-    "cycleComplete": "Anda menyelesaikan satu siklus!",
-    "longBreakTime": "Saatnya istirahat panjang!",
-    "goalReached": "Target tercapai! Selamat!",
-    "offline": "Anda sedang offline"
-  },
-  "related": {
-    "title": "Jelajahi lainnya",
-    "todoList": "Daftar Tugas",
-    "routinePlanner": "Perencana Rutinitas",
-    "habitTracker": "Pelacak Kebiasaan",
-    "detoxTimer": "Timer Detoks",
-    "stressCheck": "Cek Stres",
-    "ddayCounter": "Penghitung D-Day",
-    "workStyle": "Gaya Kerja"
-  },
-  "about": {
-    "summaryTitle": "Panduan Sains Pomodoro: Ritme Ultradian & FAQ",
-    "methodDesc": "Teknik Pomodoro rancangan Francesco Cirillo membagi alur kerja ke dalam 25 menit fokus penuh dan 5 menit jeda istirahat kognitif.",
-    "boundary": "Catatan Produktivitas: Alat ini mendukung ritme kerja sehat dan fokus berkesinambungan. Sesuaikan durasi dengan energi harian Anda.",
-    "benefitsHeading": "Tiga Prinsip Utama Pomodoro",
-    "rule25": "25 Menit Fokus Penuh:",
-    "desc25": "Konsentrasi tunggal tanpa distraksi gawai atau multitasking.",
-    "rule5": "5 Menit Istirahat Otak:",
-    "desc5": "Menjauh dari layar untuk menyegarkan kembali fokus korteks prefrontal.",
-    "rule4Cycles": "Istirahat Panjang Tiap 4 Siklus:",
-    "desc4Cycles": "Jeda 15–30 menit setelah 4 sesi untuk memulihkan kapasitas kognitif.",
-    "faqTitle": "Pertanyaan Umum (FAQ)",
-    "faq1Q": "Q: Mengapa 25 menit menjadi standar waktu?",
-    "faq1A": "A: Durasi ini efektif mengatasi godaan menunda tugas tanpa membuat otak kelelahan.",
-    "faq2Q": "Q: Apa hubungan jeda waktu dengan ritme tubuh?",
-    "faq2A": "A: Mengikuti fluktuasi alami siklus ultradian otak agar stamina kerja tetap stabil sepanjang hari.",
-    "faq3Q": "Q: Bisakah durasi sesi diubah sesuai kebutuhan?",
-    "faq3A": "A: Tentu. Masuk ke menu Pengaturan untuk mengatur lama kerja dan waktu istirahat.",
-    "faq4Q": "Q: Apakah data sesi saya disimpan secara privat?",
-    "faq4A": "A: Selalu. Seluruh riwayat sesi tersimpan 100% lokal di memori peramban Anda.",
-    "reviewDate": "Tinjauan Redaksi: November 2026",
-    "reviewTeam": "Redaksi DopaBrain"
-  },
-  "share": {
-    "saveCard": "Simpan Kartu Fokus",
-    "savingCard": "Membuat...",
-    "savedCard": "Kartu fokus tersimpan!",
-    "shareX": "Bagikan ke X",
-    "shareUrl": "Salin Tautan",
-    "copiedUrl": "Tautan disalin!",
-    "tweetText": "Menjaga ritme kerja terfokus dan jeda teratur dengan DopaBrain Pomodoro Timer.",
-    "cardBadge": "DOPABRAIN POMODORO",
-    "cardTitle": "Ritme Fokus Pomodoro",
-    "cardSubtitle": "Sesi terarah & pemulihan kognitif",
-    "cardFocusRhythm": "Sprint Fokus Terstruktur",
-    "cardSessionsLabel": "STATUS HARI INI",
-    "cardGoalLabel": "MODE ALUR KERJA",
-    "cardCta": "Coba gratis di dopabrain.com/pomodoro-timer"
-  },
-  "curated": {
-    "title": "Bacaan Fokus Mendalam",
-    "subtitle": "Buku teruji untuk kerja bebas distraksi dan manajemen waktu blok",
-    "badge": "Buku",
-    "affiliateNote": "Memuat tautan referensi buku untuk mendukung alat gratis DopaBrain.",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "Deep Work: Aturan Sukses Terfokus",
-        "author": "Cal Newport",
-        "note": "Strategi praktis menjaga konsentrasi utuh di tengah distraksi digital.",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "The Pomodoro Technique",
-        "author": "Francesco Cirillo",
-        "note": "Panduan asli metode sprint waktu terukur dan jeda pemulihan.",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "Lewati ke konten utama"
-  },
-  "nextStep": {
-    "label": "Langkah Berikutnya",
-    "title": "Tes Tingkat Stres & Rencana 7 Hari",
-    "desc": "Cek keseimbangan stresmu di 5 area dan buat rencana pemulihan 7 hari gratis.",
-    "cta": "Mulai Tes Stres →"
-  },
-  "head": {
-    "title": "Timer Pomodoro | DopaBrain",
-    "description": "Timer peningkat produktivitas. Gratis di browser, tanpa mendaftar."
-  }
+ "meta": {
+  "title": "Timer Pomodoro | DopaBrain",
+  "description": "Timer fokus dengan kura-kura yang berjalan selama kamu mengerjakan satu hal."
+ },
+ "app": {
+  "title": "Penghitung Waktu Pomodoro",
+  "lead": "Pilih satu hal dan kerjakan sampai kura-kura melewati bukit.",
+  "task": "Mau mengerjakan apa? Boleh dikosongkan",
+  "start": "Mulai",
+  "pause": "Jeda",
+  "resume": "Lanjutkan",
+  "stop": "Cukup sampai di sini",
+  "paused": "Dijeda",
+  "noise": "Suara latar",
+  "saved": "Catatan tersimpan di browser ini saja. Waktu tetap berjalan meski halaman ditutup."
+ },
+ "run": {
+  "endFocus": "Istirahat pukul {time}",
+  "endRest": "Istirahat sampai {time}",
+  "doneFocus": "Kamu fokus selama {m} menit!",
+  "rest": "Istirahat {m} menit",
+  "skip": "Lanjut tanpa istirahat",
+  "doneRest": "Istirahat selesai",
+  "nextFocus": "Mulai fokus berikutnya"
+ },
+ "log": {
+  "today": "Yang kamu kerjakan hari ini",
+  "total": "{n} sesi fokus, total {m} menit",
+  "focus": "Fokus",
+  "week": "Menit fokus dalam 7 hari terakhir"
+ },
+ "set": {
+  "title": "Pengaturan",
+  "preset": "Fokus dan istirahat (menit)",
+  "work": "Waktu kerja (menit)",
+  "rest": "Waktu istirahat (menit)",
+  "long": "Waktu istirahat panjang (menit)",
+  "rounds": "Siklus sebelum istirahat panjang",
+  "notify": "Aktifkan notifikasi",
+  "sound": "Suara penyelesaian",
+  "auto": "Mulai waktu berikutnya otomatis",
+  "awake": "Biarkan layar menyala saat fokus",
+  "blocked": "Notifikasi situs ini dimatikan di pengaturan browser."
+ },
+ "tip": {
+  "title": "Coba ini saat istirahat",
+  "list": [
+   "Lihat benda terjauh di luar jendela.",
+   "Berdiri dan putar bahu sepuluh kali.",
+   "Minum segelas air pelan-pelan.",
+   "Tarik napas empat hitungan, embuskan enam hitungan.",
+   "Berjalan satu putaran di dalam ruangan.",
+   "Gosok kedua tangan sampai hangat, lalu letakkan di atas mata.",
+   "Singkirkan satu barang yang tidak perlu dari meja.",
+   "Dengarkan satu lagu yang kamu suka."
+  ]
+ },
+ "faq": {
+  "q1": "Harus 25 menit?",
+  "a1": "Tidak. 25 menit adalah lama waktu yang dipilih Francesco Cirillo saat membuat metode ini. Kalau 15 atau 50 lebih cocok, pakai saja.",
+  "q2": "Bagaimana cara kerja Pomodoro?",
+  "a2": "Pilih satu tugas dan kerjakan itu saja sampai waktu berbunyi. Istirahat sebentar, lalu mulai lagi. Setelah empat putaran, istirahat lebih lama."
+ },
+ "share": {
+  "button": "Bagikan timer ini",
+  "copied": "Tersalin!",
+  "error": "Tautan tidak tersalin. Salin alamat dari peramban."
+ },
+ "next": {
+  "title": "Untuk waktu istirahatmu",
+  "noise": "Pemutar White Noise",
+  "noiseLine": "Suara fokus & tidur",
+  "tarot": "Bacaan Tarot Harian",
+  "animal": "Tes Kepribadian Hewan",
+  "detox": "Timer Detoks Digital"
+ },
+ "books": {
+  "title": "Bacaan Fokus Mendalam",
+  "note": "Memuat tautan referensi buku untuk mendukung alat gratis DopaBrain.",
+  "list": [
+   {
+    "title": "Deep Work: Aturan Sukses Terfokus",
+    "author": "Cal Newport",
+    "line": "Strategi praktis menjaga konsentrasi utuh di tengah distraksi digital."
+   },
+   {
+    "title": "The Pomodoro Technique",
+    "author": "Francesco Cirillo",
+    "line": "Panduan asli metode sprint waktu terukur dan jeda pemulihan."
+   }
+  ]
+ },
+ "ui": {
+  "skip": "Langsung ke konten",
+  "theme": "Ganti terang atau gelap",
+  "lang": "Ganti bahasa",
+  "home": "DopaBrain Beranda"
+ }
 }

@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "ポモドーロタイマー",
-    "subtitle": "集中力を高める生産性ツール"
-  },
-  "timer": {
-    "work": "作業時間",
-    "break": "休憩時間",
-    "longBreak": "長い休憩",
-    "minutes": "分",
-    "seconds": "秒"
-  },
-  "buttons": {
-    "start": "開始",
-    "pause": "一時停止",
-    "resume": "再開",
-    "reset": "リセット",
-    "settings": "設定",
-    "stats": "統計",
-    "aiAnalysis": "セッション分析",
-    "focus": "集中モード",
-    "exit": "終了"
-  },
-  "settings": {
-    "title": "設定",
-    "workTime": "作業時間（分）",
-    "breakTime": "休憩時間（分）",
-    "longBreakTime": "長い休憩時間（分）",
-    "cycleCount": "長い休憩までのサイクル数",
-    "notification": "通知を有効にする",
-    "sound": "完了音",
-    "save": "保存",
-    "cancel": "キャンセル"
-  },
-  "days": {
-    "mon": "月",
-    "tue": "火",
-    "wed": "水",
-    "thu": "木",
-    "fri": "金",
-    "sat": "土",
-    "sun": "日"
-  },
-  "stats": {
-    "title": "統計",
-    "today": "今日",
-    "thisWeek": "今週",
-    "pomodoroCount": "完了したポモドーロ",
-    "totalTime": "総集中時間",
-    "averagePerDay": "1日の平均",
-    "goal": "今日の目標",
-    "completed": "完了",
-    "remaining": "残り",
-    "noData": "データがありません",
-    "total": "合計",
-    "goalTip": "目標数を設定すると1日のポモドーロサイクル目標を管理できます。"
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "プレミアムを解除",
-    "details": "詳細分析を表示",
-    "insights": "生産性インサイト",
-    "focus": "集中力スコア",
-    "consistency": "一貫性",
-    "efficiency": "効率",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "作業時間が終了しました！",
-    "breakComplete": "休憩時間が終了しました！",
-    "longBreakComplete": "長い休憩時間が終了しました！"
-  },
-  "goals": {
-    "title": "今日の目標",
-    "setGoal": "目標を設定",
-    "targetPomodoros": "目標ポモドーロ数",
-    "save": "保存",
-    "progress": "進捗"
-  },
-  "messages": {
-    "cycleComplete": "サイクルを完了しました！",
-    "longBreakTime": "長い休憩の時間です！",
-    "goalReached": "目標に達しました！おめでとうございます！",
-    "offline": "オフライン状態です"
-  },
-  "related": {
-    "title": "もっと楽しむ",
-    "todoList": "ToDoリスト",
-    "routinePlanner": "ルーティンプランナー",
-    "habitTracker": "習慣トラッカー",
-    "detoxTimer": "デトックスタイマー",
-    "stressCheck": "ストレスチェック",
-    "ddayCounter": "D-Dayカウンター",
-    "workStyle": "仕事スタイル診断"
-  },
-  "about": {
-    "summaryTitle": "ポモドーロ集中科学ガイド：ウルトラディアンリズム＆FAQ",
-    "methodDesc": "ポモドーロ・テクニックは、フランチェスコ・シリロによって開発された、25分の集中作業と5分の休憩を繰り返す時間管理手法です。",
-    "boundary": "生産性の手引き：このタイマーは持続可能な集中と疲労予防のための教育ツールです。ご自身のペースに合わせて調整してください。",
-    "benefitsHeading": "ポモドーロ法の3大原則",
-    "rule25": "25分の集中スプリント:",
-    "desc25": "通知を遮断し、単一のタスクに全エネルギーを注ぎます。",
-    "rule5": "5分の脳の休息:",
-    "desc5": "画面から離れ、前頭葉の神経疲労をリフレッシュします。",
-    "rule4Cycles": "4サイクル後の長期休憩:",
-    "desc4Cycles": "4回の完了ごとに15〜30分の長い休憩を挟み、集中力をリセットします。",
-    "faqTitle": "よくある質問 (FAQ)",
-    "faq1Q": "Q: なぜ25分が標準なのですか？",
-    "faq1A": "A: 先延ばし癖を防ぎ、集中力が途切れる前に深いフロー体験を維持するのに最適な時間だからです。",
-    "faq2Q": "Q: ウルトラディアンリズムと休憩の関係は？",
-    "faq2A": "A: 人間の生体リズムに基づき、計画的なマイクロブレイクを挟むことで持続的な集中が可能になります。",
-    "faq3Q": "Q: 集中時間をカスタマイズできますか？",
-    "faq3A": "A: はい。設定画面から作業時間や休憩時間を自由にカスタマイズ可能です。",
-    "faq4Q": "Q: セッションデータは保存されますか？",
-    "faq4A": "A: 一切外部送信されません。すべての記録はお使いの端末のブラウザ内に安全に保持されます。",
-    "reviewDate": "コンテンツ監修：2026年11月",
-    "reviewTeam": "DopaBrain 編集"
-  },
-  "share": {
-    "saveCard": "集中カードを保存",
-    "savingCard": "作成中...",
-    "savedCard": "集中カードを保存しました！",
-    "shareX": "Xで共有",
-    "shareUrl": "リンクをコピー",
-    "copiedUrl": "リンクをコピーしました！",
-    "tweetText": "DopaBrain ポモドーロタイマーで深い集中と回復リズムを整えよう。",
-    "cardBadge": "DOPABRAIN 集中タイマー",
-    "cardTitle": "ポモドーロ集中リズム",
-    "cardSubtitle": "意図的なスプリントと認知リセット",
-    "cardFocusRhythm": "構造化フォーカス・スプリント",
-    "cardSessionsLabel": "本日の状態",
-    "cardGoalLabel": "ワークフロー",
-    "cardCta": "dopabrain.com/pomodoro-timer で無料体験"
-  },
-  "curated": {
-    "title": "深い集中を育てる推薦書籍",
-    "subtitle": "注意力の分散を防ぎ持続可能な集中力を養う定番書",
-    "badge": "書籍案内",
-    "affiliateNote": "無料ツール運営を支える紹介リンクが含まれています。",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "Deep Work (大事なことに集中する)",
-        "author": "Cal Newport",
-        "note": "通知や分断を排し、高密度な認知集中を生み出す実践原則。",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "The Pomodoro Technique",
-        "author": "Francesco Cirillo",
-        "note": "25分集中・5分休憩メソッドを生んだタイムボックス実践ガイド。",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "メインコンテンツへ移動"
-  },
-  "nextStep": {
-    "label": "おすすめの次のステップ",
-    "title": "ストレスレベル診断＆7日間プラン",
-    "desc": "5つの領域で現在のストレス状態をチェックし、7日間の回復プランを作りましょう。",
-    "cta": "ストレス診断へ →"
-  },
-  "head": {
-    "title": "ポモドーロタイマー | DopaBrain",
-    "description": "生産性向上タイマー。 登録不要、ブラウザで無料で使えます。"
-  }
+ "meta": {
+  "title": "ポモドーロタイマー | DopaBrain",
+  "description": "やることを一つ決めて、カメと一緒に集中するタイマーです。"
+ },
+ "app": {
+  "title": "ポモドーロタイマー",
+  "lead": "やることを一つ決めて、カメが丘を渡りきるまで続けてみましょう。",
+  "task": "何をしますか？書かなくても大丈夫です",
+  "start": "開始",
+  "pause": "一時停止",
+  "resume": "再開",
+  "stop": "ここまでにする",
+  "paused": "一時停止中",
+  "noise": "背景の音",
+  "saved": "記録はこのブラウザーにだけ残ります。ページを閉じても時間は進みます。"
+ },
+ "run": {
+  "endFocus": "{time}に休憩",
+  "endRest": "{time}まで休憩",
+  "doneFocus": "{m}分集中しました！",
+  "rest": "{m}分休む",
+  "skip": "休まず続ける",
+  "doneRest": "休憩が終わりました",
+  "nextFocus": "次の集中を始める"
+ },
+ "log": {
+  "today": "今日したこと",
+  "total": "集中{n}回、合計{m}分",
+  "focus": "集中",
+  "week": "この7日間の集中時間（分）"
+ },
+ "set": {
+  "title": "設定",
+  "preset": "集中と休憩（分）",
+  "work": "作業時間（分）",
+  "rest": "休憩時間（分）",
+  "long": "長い休憩時間（分）",
+  "rounds": "長い休憩までのサイクル数",
+  "notify": "通知を有効にする",
+  "sound": "完了音",
+  "auto": "次のタイマーを自動で始める",
+  "awake": "集中中は画面をつけたままにする",
+  "blocked": "ブラウザーの設定で、このサイトの通知がオフになっています。"
+ },
+ "tip": {
+  "title": "休憩中にどうぞ",
+  "list": [
+   "窓の外のいちばん遠くを眺めましょう。",
+   "立って肩を10回大きく回しましょう。",
+   "水を1杯、ゆっくり飲みましょう。",
+   "4つ数えて吸い、6つ数えて吐きましょう。",
+   "部屋の中を1周歩きましょう。",
+   "両手をこすって温め、目の上に当てましょう。",
+   "机の上のいらない物を一つ片づけましょう。",
+   "好きな曲を1曲だけ聴きましょう。"
+  ]
+ },
+ "faq": {
+  "q1": "25分でないとだめですか？",
+  "a1": "いいえ。25分は、この方法を考えたフランチェスコ・シリロが選んだ長さです。15分や50分のほうが合うなら、その長さでどうぞ。",
+  "q2": "ポモドーロはどうやるの？",
+  "a2": "やることを一つ選び、タイマーが鳴るまでそれだけをします。短く休んで、また始めます。4回終わったら長めに休みます。"
+ },
+ "share": {
+  "button": "このタイマーを共有",
+  "copied": "コピーしました！",
+  "error": "リンクをコピーできませんでした。アドレスバーからコピーしてください。"
+ },
+ "next": {
+  "title": "休憩中にどうぞ",
+  "noise": "ホワイトノイズプレーヤー",
+  "noiseLine": "集中 & 睡眠用サウンド",
+  "tarot": "今日のタロット占い",
+  "animal": "内なる動物診断",
+  "detox": "デジタルデトックスタイマー"
+ },
+ "books": {
+  "title": "深い集中を育てる推薦書籍",
+  "note": "無料ツール運営を支える紹介リンクが含まれています。",
+  "list": [
+   {
+    "title": "Deep Work (大事なことに集中する)",
+    "author": "Cal Newport",
+    "line": "通知や分断を排し、高密度な認知集中を生み出す実践原則。"
+   },
+   {
+    "title": "The Pomodoro Technique",
+    "author": "Francesco Cirillo",
+    "line": "25分集中・5分休憩メソッドを生んだタイムボックス実践ガイド。"
+   }
+  ]
+ },
+ "ui": {
+  "skip": "コンテンツへスキップ",
+  "theme": "明るさを切り替える",
+  "lang": "言語を変える",
+  "home": "DopaBrain ホーム"
+ }
 }

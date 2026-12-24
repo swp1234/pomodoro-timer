@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "Pomodoro-Timer",
-    "subtitle": "Steigern Sie Ihre Produktivität mit konzentrierten Arbeitssitzungen"
-  },
-  "timer": {
-    "work": "Arbeitszeit",
-    "break": "Pausenzeit",
-    "longBreak": "Lange Pause",
-    "minutes": "Min",
-    "seconds": "Sek"
-  },
-  "buttons": {
-    "start": "Start",
-    "pause": "Pause",
-    "resume": "Fortsetzen",
-    "reset": "Zurücksetzen",
-    "settings": "Einstellungen",
-    "stats": "Statistiken",
-    "aiAnalysis": "Sitzungs-Einblicke",
-    "focus": "Fokus-Modus",
-    "exit": "Beenden"
-  },
-  "settings": {
-    "title": "Einstellungen",
-    "workTime": "Arbeitszeit (Minuten)",
-    "breakTime": "Pausenzeit (Minuten)",
-    "longBreakTime": "Lange Pausenzeit (Minuten)",
-    "cycleCount": "Zyklen vor langer Pause",
-    "notification": "Benachrichtigungen aktivieren",
-    "sound": "Fertigstellungston",
-    "save": "Speichern",
-    "cancel": "Abbrechen"
-  },
-  "days": {
-    "mon": "Mo",
-    "tue": "Di",
-    "wed": "Mi",
-    "thu": "Do",
-    "fri": "Fr",
-    "sat": "Sa",
-    "sun": "So"
-  },
-  "stats": {
-    "title": "Statistiken",
-    "today": "Heute",
-    "thisWeek": "Diese Woche",
-    "pomodoroCount": "Abgeschlossene Pomodoros",
-    "totalTime": "Gesamte Fokuszeit",
-    "averagePerDay": "Täglich durchschnittlich",
-    "goal": "Heutiges Ziel",
-    "completed": "Abgeschlossen",
-    "remaining": "Verbleibend",
-    "noData": "Keine Daten verfügbar",
-    "total": "Gesamt",
-    "goalTip": "Setze ein Ziel für tägliche Pomodoro-Statistiken!"
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "Premium freischalten",
-    "details": "Detaillierte Analyse anzeigen",
-    "insights": "Produktivitätserkenntnisse",
-    "focus": "Fokus-Score",
-    "consistency": "Konsistenz",
-    "efficiency": "Effizienz",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "Arbeitszeit beendet!",
-    "breakComplete": "Pausenzeit beendet!",
-    "longBreakComplete": "Lange Pausenzeit beendet!"
-  },
-  "goals": {
-    "title": "Heutiges Ziel",
-    "setGoal": "Ziel setzen",
-    "targetPomodoros": "Ziel-Pomodoros",
-    "save": "Speichern",
-    "progress": "Fortschritt"
-  },
-  "messages": {
-    "cycleComplete": "Sie haben einen Zyklus abgeschlossen!",
-    "longBreakTime": "Zeit für eine lange Pause!",
-    "goalReached": "Ziel erreicht! Glückwunsch!",
-    "offline": "Sie sind offline"
-  },
-  "related": {
-    "title": "Mehr entdecken",
-    "todoList": "Aufgabenliste",
-    "routinePlanner": "Routinenplaner",
-    "habitTracker": "Gewohnheitstracker",
-    "detoxTimer": "Detox-Timer",
-    "stressCheck": "Stress-Check",
-    "ddayCounter": "D-Day-Zähler",
-    "workStyle": "Arbeitsstil-Test"
-  },
-  "about": {
-    "summaryTitle": "Pomodoro-Produktivitätsleitfaden: Ultradiane Rhythmen & FAQ",
-    "methodDesc": "Die Pomodoro-Technik von Francesco Cirillo strukturiert geistige Arbeit in 25-Minuten-Fokusphasen und 5-Minuten-Erholungspausen.",
-    "boundary": "Produktivitätshinweis: Dieser Timer fördert nachhaltiges Arbeiten. Passen Sie die Zeitfenster an Ihren Arbeitsrhythmus an.",
-    "benefitsHeading": "Kernprinzipien des Strukturierten Fokus",
-    "rule25": "25-Minuten-Fokusblock:",
-    "desc25": "Volle Konzentration auf eine Aufgabe ohne Benachrichtigungen.",
-    "rule5": "5-Minuten-Gehirnpause:",
-    "desc5": "Bildschirmfreie Erholung zur Schonung kognitiver Ressourcen.",
-    "rule4Cycles": "Lange Pause nach 4 Runden:",
-    "desc4Cycles": "15 bis 30 Minuten tiefe Erholung zur Vorbeugung von mentaler Ermüdung.",
-    "faqTitle": "Häufig gestellte Fragen (FAQ)",
-    "faq1Q": "Q: Warum gelten 25 Minuten als Ideal?",
-    "faq1A": "A: Es senkt die Aufschiebe-Schwelle und hält die Aufmerksamkeit vor dem Leistungsabfall auf Spitzenwerten.",
-    "faq2Q": "Q: Was bewirken die Pausen neurobiologisch?",
-    "faq2A": "A: Sie synchronisieren den mentalen Fokus mit ultradianen Biorhythmen und schützen vor geistiger Erschöpfung.",
-    "faq3Q": "Q: Sind die Zeiten konfigurierbar?",
-    "faq3A": "A: Ja, Sie können Arbeits- und Pausenzeiten in den Einstellungen individuell festlegen.",
-    "faq4Q": "Q: Werden meine Sitzungsdaten übermittelt?",
-    "faq4A": "A: Niemals. Sämtliche Verlaufsdaten verbleiben ausschließlich lokal in Ihrem Browser.",
-    "reviewDate": "Redaktionelle Prüfung: November 2026",
-    "reviewTeam": "DopaBrain Redaktion"
-  },
-  "share": {
-    "saveCard": "Fokuskarte speichern",
-    "savingCard": "Wird erstellt...",
-    "savedCard": "Fokuskarte gespeichert!",
-    "shareX": "Auf X teilen",
-    "shareUrl": "Link kopieren",
-    "copiedUrl": "Link kopiert!",
-    "tweetText": "Strukturierte Fokus-Sprints & erholsame Pausen mit dem DopaBrain Pomodoro Timer.",
-    "cardBadge": "DOPABRAIN POMODORO",
-    "cardTitle": "Pomodoro-Fokusrhythmus",
-    "cardSubtitle": "Gezielte Sprints & kognitive Erholung",
-    "cardFocusRhythm": "Strukturierter Fokus-Sprint",
-    "cardSessionsLabel": "HEUTIGER STATUS",
-    "cardGoalLabel": "ARBEITSMODUS",
-    "cardCta": "Kostenlos auf dopabrain.com/pomodoro-timer"
-  },
-  "curated": {
-    "title": "Lektüre für tiefe Konzentration",
-    "subtitle": "Praxisbücher für ablenkungsfreies Arbeiten und Time-Boxing",
-    "badge": "Buchtipp",
-    "affiliateNote": "Enthält Buchempfehlungs-Links zur Unterstützung kostenloser DopaBrain-Tools.",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "Konzentriert arbeiten (Deep Work)",
-        "author": "Cal Newport",
-        "note": "Methoden für tiefe, ungestörte Konzentration ohne ständige Unterbrechungen.",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "Die Pomodoro-Technik",
-        "author": "Francesco Cirillo",
-        "note": "Das Originalhandbuch hinter strukturierten Sprints und kurzen Erholungspausen.",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "Zum Hauptinhalt springen"
-  },
-  "nextStep": {
-    "label": "Empfohlener nächster Schritt",
-    "title": "Stresslevel-Check & 7-Tage-Plan",
-    "desc": "Prüfe deine Stressbalance in 5 Bereichen und erstelle deinen privaten 7-Tage-Plan.",
-    "cta": "Stresstest starten →"
-  },
-  "head": {
-    "title": "Pomodoro-Timer | DopaBrain",
-    "description": "Produktivitäts-Boost-Timer. Kostenlos im Browser, ohne Anmeldung."
-  }
+ "meta": {
+  "title": "Pomodoro-Timer | DopaBrain",
+  "description": "Ein Fokus-Timer, bei dem eine Schildkröte läuft, während du eine Sache machst."
+ },
+ "app": {
+  "title": "Pomodoro-Timer",
+  "lead": "Nimm dir eine Sache vor und bleib dabei, bis die Schildkröte über den Hügel ist.",
+  "task": "Was machst du? Du kannst es leer lassen",
+  "start": "Start",
+  "pause": "Pause",
+  "resume": "Fortsetzen",
+  "stop": "Hier aufhören",
+  "paused": "Angehalten",
+  "noise": "Hintergrundgeräusch",
+  "saved": "Dein Protokoll bleibt in diesem Browser. Die Zeit läuft weiter, auch wenn du die Seite schließt."
+ },
+ "run": {
+  "endFocus": "Pause um {time}",
+  "endRest": "Pause bis {time}",
+  "doneFocus": "Du hast {m} Minuten konzentriert gearbeitet!",
+  "rest": "{m} Minuten Pause",
+  "skip": "Ohne Pause weiter",
+  "doneRest": "Die Pause ist vorbei",
+  "nextFocus": "Nächste Runde starten"
+ },
+ "log": {
+  "today": "Das hast du heute gemacht",
+  "total": "{n} Runden, zusammen {m} Minuten",
+  "focus": "Fokus",
+  "week": "Fokus-Minuten der letzten 7 Tage"
+ },
+ "set": {
+  "title": "Einstellungen",
+  "preset": "Fokus und Pause (Minuten)",
+  "work": "Arbeitszeit (Minuten)",
+  "rest": "Pausenzeit (Minuten)",
+  "long": "Lange Pausenzeit (Minuten)",
+  "rounds": "Zyklen vor langer Pause",
+  "notify": "Benachrichtigungen aktivieren",
+  "sound": "Fertigstellungston",
+  "auto": "Nächsten Timer von selbst starten",
+  "awake": "Bildschirm beim Fokus anlassen",
+  "blocked": "Mitteilungen dieser Seite sind in den Browser-Einstellungen aus."
+ },
+ "tip": {
+  "title": "Probier das in der Pause",
+  "list": [
+   "Schau aus dem Fenster auf den fernsten Punkt.",
+   "Steh auf und kreise zehnmal die Schultern.",
+   "Trink langsam ein Glas Wasser.",
+   "Atme vier Zähler ein und sechs Zähler aus.",
+   "Geh eine Runde durchs Zimmer.",
+   "Reib deine Hände warm und leg sie auf die Augen.",
+   "Räum eine Sache vom Tisch, die du nicht brauchst.",
+   "Hör ein Lied, das du magst."
+  ]
+ },
+ "faq": {
+  "q1": "Müssen es 25 Minuten sein?",
+  "a1": "Nein. 25 Minuten hat Francesco Cirillo gewählt, der die Methode entwickelt hat. Wenn dir 15 oder 50 besser liegen, nimm die.",
+  "q2": "Wie funktioniert die Pomodoro-Methode?",
+  "a2": "Such dir eine Aufgabe und mach nur diese, bis der Timer klingelt. Mach kurz Pause und fang wieder an. Nach vier Runden machst du länger Pause."
+ },
+ "share": {
+  "button": "Timer teilen",
+  "copied": "Kopiert!",
+  "error": "Der Link wurde nicht kopiert. Kopiere die Adresse aus dem Browser."
+ },
+ "next": {
+  "title": "Für deine Pause",
+  "noise": "Weißes-Rauschen-Player",
+  "noiseLine": "Fokus- & Schlafgeräusche",
+  "tarot": "Tägliche Tarot-Lesung",
+  "animal": "Tier-Persönlichkeitstest",
+  "detox": "Digital-Detox-Timer"
+ },
+ "books": {
+  "title": "Lektüre für tiefe Konzentration",
+  "note": "Enthält Buchempfehlungs-Links zur Unterstützung kostenloser DopaBrain-Tools.",
+  "list": [
+   {
+    "title": "Konzentriert arbeiten (Deep Work)",
+    "author": "Cal Newport",
+    "line": "Methoden für tiefe, ungestörte Konzentration ohne ständige Unterbrechungen."
+   },
+   {
+    "title": "Die Pomodoro-Technik",
+    "author": "Francesco Cirillo",
+    "line": "Das Originalhandbuch hinter strukturierten Sprints und kurzen Erholungspausen."
+   }
+  ]
+ },
+ "ui": {
+  "skip": "Zum Inhalt springen",
+  "theme": "Hell oder dunkel",
+  "lang": "Sprache ändern",
+  "home": "DopaBrain Startseite"
+ }
 }

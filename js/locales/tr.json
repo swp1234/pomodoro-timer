@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "Pomodoro Zamanlayıcı",
-    "subtitle": "Üretkenliğinizi odaklanmış iş seansları ile artırın"
-  },
-  "timer": {
-    "work": "Çalışma zamanı",
-    "break": "Mola zamanı",
-    "longBreak": "Uzun mola",
-    "minutes": "dak",
-    "seconds": "san"
-  },
-  "buttons": {
-    "start": "Başla",
-    "pause": "Duraklat",
-    "resume": "Devam et",
-    "reset": "Sıfırla",
-    "settings": "Ayarlar",
-    "stats": "İstatistikler",
-    "aiAnalysis": "Oturum Analizi",
-    "focus": "Odak modu",
-    "exit": "Çık"
-  },
-  "settings": {
-    "title": "Ayarlar",
-    "workTime": "Çalışma zamanı (dakika)",
-    "breakTime": "Mola zamanı (dakika)",
-    "longBreakTime": "Uzun mola zamanı (dakika)",
-    "cycleCount": "Uzun moladan önce döngü sayısı",
-    "notification": "Bildirimleri etkinleştir",
-    "sound": "Tamamlama sesi",
-    "save": "Kaydet",
-    "cancel": "İptal"
-  },
-  "days": {
-    "mon": "Pzt",
-    "tue": "Sal",
-    "wed": "Çar",
-    "thu": "Per",
-    "fri": "Cum",
-    "sat": "Cmt",
-    "sun": "Paz"
-  },
-  "stats": {
-    "title": "İstatistikler",
-    "today": "Bugün",
-    "thisWeek": "Bu hafta",
-    "pomodoroCount": "Tamamlanan Pomodoro",
-    "totalTime": "Toplam odaklanma zamanı",
-    "averagePerDay": "Günlük ortalama",
-    "goal": "Bugünün hedefi",
-    "completed": "Tamamlandı",
-    "remaining": "Kalan",
-    "noData": "Veri yok",
-    "total": "Toplam",
-    "goalTip": "Aylık istatistikler için hedef sayısı belirleyin!"
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "Premium'u aç",
-    "details": "Detaylı analizi görüntüle",
-    "insights": "Üretkenlik İçgörüleri",
-    "focus": "Odak puanı",
-    "consistency": "Tutarlılık",
-    "efficiency": "Verimlilik",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "Çalışma zamanı bitti!",
-    "breakComplete": "Mola zamanı bitti!",
-    "longBreakComplete": "Uzun mola zamanı bitti!"
-  },
-  "goals": {
-    "title": "Bugünün hedefi",
-    "setGoal": "Hedef belirle",
-    "targetPomodoros": "Hedef Pomodoro sayısı",
-    "save": "Kaydet",
-    "progress": "İlerleme"
-  },
-  "messages": {
-    "cycleComplete": "Bir döngüyü tamamladınız!",
-    "longBreakTime": "Uzun mola zamanı!",
-    "goalReached": "Hedef başarıldı! Tebrikler!",
-    "offline": "Çevrimdışısınız"
-  },
-  "related": {
-    "title": "Daha fazla keşfet",
-    "todoList": "Yapılacaklar",
-    "routinePlanner": "Rutin Planlayıcı",
-    "habitTracker": "Alışkanlık Takibi",
-    "detoxTimer": "Detoks Zamanlayıcı",
-    "stressCheck": "Stres Kontrolü",
-    "ddayCounter": "Gün Sayacı (D-Day)",
-    "workStyle": "Çalışma Stili"
-  },
-  "about": {
-    "summaryTitle": "Pomodoro Odaklanma Rehberi: Ultradyan Ritimler & SSS",
-    "methodDesc": "Francesco Cirillo tarafından geliştirilen Pomodoro Tekniği, 25 dakikalık yüksek odaklanma ile 5 dakikalık zihinsel molaları dengeler.",
-    "boundary": "Verimlilik Notu: Bu zamanlayıcı sürdürülebilir zihinsel tempoyu destekler. Aralıkları kişisel çalışma tarzınıza göre uyarlayın.",
-    "benefitsHeading": "Yapılandırılmış Odaklanmanın İlkeleri",
-    "rule25": "25 Dakikalık Odak Sprinti:",
-    "desc25": "Bildirimlerden uzak, tek bir göreve adanmış kesintisiz dikkat.",
-    "rule5": "5 Dakikalık Zihin Molası:",
-    "desc5": "Ekranlardan uzaklaşarak prefrontal korteks enerjisini yenileme.",
-    "rule4Cycles": "4 Döngü Sonrası Uzun Mola:",
-    "desc4Cycles": "Bilişsel tükenmeyi önlemek için her 4 pomodoro sonrası 15–30 dakika mola.",
-    "faqTitle": "Sıkça Sorulan Sorular (SSS)",
-    "faq1Q": "Q: Neden 25 dakika standarttır?",
-    "faq1A": "A: Erteleme eğilimini kırmak ve dikkat dağılmadan akış (flow) durumuna girmek için ideal süredir.",
-    "faq2Q": "Q: Düzenli molalar beyni nasıl korur?",
-    "faq2A": "A: Bilişsel döngülerle uyumlanarak karar yorgunluğunu ve dikkat dağınıklığını önler.",
-    "faq3Q": "Q: Süreleri kendime göre değiştirebilir miyim?",
-    "faq3A": "A: Evet. Ayarlar panelinden çalışma ve mola sürelerini özgürce ayarlayabilirsiniz.",
-    "faq4Q": "Q: Çalışma verilerim kaydediliyor mu?",
-    "faq4A": "A: Asla. Tüm oturum bilgileri tamamen tarayıcınızın yerel depolamasında tutulur.",
-    "reviewDate": "Editöryal İnceleme: Kasım 2026",
-    "reviewTeam": "DopaBrain editörlüğü"
-  },
-  "share": {
-    "saveCard": "Kartı Kaydet",
-    "savingCard": "Oluşturuluyor...",
-    "savedCard": "Odak kartı kaydedildi!",
-    "shareX": "X'te Paylaş",
-    "shareUrl": "Bağlantıyı Kopyala",
-    "copiedUrl": "Bağlantı kopyalandı!",
-    "tweetText": "DopaBrain Pomodoro Zamanlayıcı ile derin odak sprintleri ve dinlenme dengesi.",
-    "cardBadge": "DOPABRAIN POMODORO",
-    "cardTitle": "Pomodoro Odak Ritmi",
-    "cardSubtitle": "Planlı odak blokları ve zihinsel yenilenme",
-    "cardFocusRhythm": "Yapılandırılmış Odak Bloğu",
-    "cardSessionsLabel": "BUGÜNKÜ DURUM",
-    "cardGoalLabel": "ÇALIŞMA MODU",
-    "cardCta": "Ücretsiz dene: dopabrain.com/pomodoro-timer"
-  },
-  "curated": {
-    "title": "Derin Odak Okumaları",
-    "subtitle": "Dikkat dağılmadan çalışma ve zaman bloklama üzerine temel kitaplar",
-    "badge": "Kitap",
-    "affiliateNote": "DopaBrain ücretsiz araçlarını destekleyen kitap yönlendirme bağlantıları içerir.",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "Pürdikkat (Deep Work)",
-        "author": "Cal Newport",
-        "note": "Kesintisiz zihinsel odaklanma kurmak için uygulamalı ilkeler.",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "Pomodoro Tekniği",
-        "author": "Francesco Cirillo",
-        "note": "Zaman kutulu sprint ve kısa mola sisteminin özgün el kitabı.",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "Ana içeriğe geç"
-  },
-  "nextStep": {
-    "label": "Önerilen Sonraki Adım",
-    "title": "Stres Testi ve 7 Günlük Plan",
-    "desc": "5 alanda stres dengeni ölç ve 7 günlük kişisel sıfırlama planını oluştur.",
-    "cta": "Stres Testini Başlat →"
-  },
-  "head": {
-    "title": "Pomodoro Zamanlayıcı | DopaBrain",
-    "description": "Üretkenlik artırıcı zamanlayıcı. Tarayıcıda ücretsiz, kayıt gerekmez."
-  }
+ "meta": {
+  "title": "Pomodoro Zamanlayıcı | DopaBrain",
+  "description": "Siz tek bir işle ilgilenirken bir kaplumbağanın yürüdüğü odak zamanlayıcısı."
+ },
+ "app": {
+  "title": "Pomodoro Zamanlayıcı",
+  "lead": "Tek bir iş seçin ve kaplumbağa tepeyi geçene kadar yalnızca onunla ilgilenin.",
+  "task": "Ne yapacaksınız? Boş bırakabilirsiniz",
+  "start": "Başla",
+  "pause": "Duraklat",
+  "resume": "Devam et",
+  "stop": "Burada bitir",
+  "paused": "Duraklatıldı",
+  "noise": "Arka plan sesi",
+  "saved": "Kayıtlar yalnızca bu tarayıcıda kalır. Sayfayı kapatsanız da süre işlemeye devam eder."
+ },
+ "run": {
+  "endFocus": "Mola saati {time}",
+  "endRest": "Mola bitişi {time}",
+  "doneFocus": "{m} dakika odaklandınız!",
+  "rest": "{m} dakika dinlen",
+  "skip": "Mola vermeden devam et",
+  "doneRest": "Mola bitti",
+  "nextFocus": "Sonraki çalışmayı başlat"
+ },
+ "log": {
+  "today": "Bugün yaptıklarınız",
+  "total": "{n} çalışma, toplam {m} dakika",
+  "focus": "Odaklanma",
+  "week": "Son 7 günde odaklanılan dakika"
+ },
+ "set": {
+  "title": "Ayarlar",
+  "preset": "Odaklanma ve mola (dakika)",
+  "work": "Çalışma zamanı (dakika)",
+  "rest": "Mola zamanı (dakika)",
+  "long": "Uzun mola zamanı (dakika)",
+  "rounds": "Uzun moladan önce döngü sayısı",
+  "notify": "Bildirimleri etkinleştir",
+  "sound": "Tamamlama sesi",
+  "auto": "Sonraki süreyi kendiliğinden başlat",
+  "awake": "Odaklanırken ekranı açık tut",
+  "blocked": "Bu sitenin bildirimleri tarayıcı ayarlarında kapalı."
+ },
+ "tip": {
+  "title": "Molada bunu deneyin",
+  "list": [
+   "Pencereden görebildiğiniz en uzak noktaya bakın.",
+   "Ayağa kalkıp omuzlarınızı on kez çevirin.",
+   "Bir bardak suyu yavaşça için.",
+   "Dört sayarak nefes alın, altı sayarak verin.",
+   "Odada bir tur yürüyün.",
+   "Ellerinizi ovuşturup ısıtın ve gözlerinizin üzerine koyun.",
+   "Masanızdan gereksiz bir şeyi kaldırın.",
+   "Sevdiğiniz bir şarkıyı dinleyin."
+  ]
+ },
+ "faq": {
+  "q1": "25 dakika olmak zorunda mı?",
+  "a1": "Hayır. 25 dakikayı, yöntemi geliştiren Francesco Cirillo seçmiştir. 15 veya 50 dakika size daha uygunsa onu kullanın.",
+  "q2": "Pomodoro nasıl yapılır?",
+  "a2": "Bir iş seçin ve süre bitene kadar yalnızca onu yapın. Kısa bir mola verip yeniden başlayın. Dört turdan sonra daha uzun dinlenin."
+ },
+ "share": {
+  "button": "Bu zamanlayıcıyı paylaş",
+  "copied": "Kopyalandı!",
+  "error": "Bağlantı kopyalanamadı. Adresi tarayıcıdan kopyalayın."
+ },
+ "next": {
+  "title": "Molanız için",
+  "noise": "Beyaz Gürültü Oynatıcı",
+  "noiseLine": "Odaklanma ve uyku sesleri",
+  "tarot": "Günlük Tarot Okuması",
+  "animal": "Hayvan Kişilik Testi",
+  "detox": "Dijital Detoks Zamanlayıcı"
+ },
+ "books": {
+  "title": "Derin Odak Okumaları",
+  "note": "DopaBrain ücretsiz araçlarını destekleyen kitap yönlendirme bağlantıları içerir.",
+  "list": [
+   {
+    "title": "Pürdikkat (Deep Work)",
+    "author": "Cal Newport",
+    "line": "Kesintisiz zihinsel odaklanma kurmak için uygulamalı ilkeler."
+   },
+   {
+    "title": "Pomodoro Tekniği",
+    "author": "Francesco Cirillo",
+    "line": "Zaman kutulu sprint ve kısa mola sisteminin özgün el kitabı."
+   }
+  ]
+ },
+ "ui": {
+  "skip": "İçeriğe geç",
+  "theme": "Açık veya koyu yap",
+  "lang": "Dili değiştir",
+  "home": "DopaBrain Ana Sayfa"
+ }
 }

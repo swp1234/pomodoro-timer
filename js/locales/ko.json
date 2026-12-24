@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "포모도로 타이머",
-    "subtitle": "집중력을 높이는 생산성 도구"
-  },
-  "timer": {
-    "work": "작업 시간",
-    "break": "휴식 시간",
-    "longBreak": "긴 휴식",
-    "minutes": "분",
-    "seconds": "초"
-  },
-  "buttons": {
-    "start": "시작",
-    "pause": "일시정지",
-    "resume": "재개",
-    "reset": "초기화",
-    "settings": "설정",
-    "stats": "통계",
-    "aiAnalysis": "세션 인사이트",
-    "focus": "집중 모드",
-    "exit": "나가기"
-  },
-  "settings": {
-    "title": "설정",
-    "workTime": "작업 시간 (분)",
-    "breakTime": "휴식 시간 (분)",
-    "longBreakTime": "긴 휴식 시간 (분)",
-    "cycleCount": "긴 휴식까지 사이클 수",
-    "notification": "알림 활성화",
-    "sound": "완료 알림음",
-    "save": "저장",
-    "cancel": "취소"
-  },
-  "days": {
-    "mon": "월",
-    "tue": "화",
-    "wed": "수",
-    "thu": "목",
-    "fri": "금",
-    "sat": "토",
-    "sun": "일"
-  },
-  "stats": {
-    "title": "통계",
-    "today": "오늘",
-    "thisWeek": "이번 주",
-    "pomodoroCount": "완료한 포모도로",
-    "totalTime": "총 집중 시간",
-    "averagePerDay": "일일 평균",
-    "goal": "오늘의 목표",
-    "completed": "완료됨",
-    "remaining": "남은 시간",
-    "noData": "데이터가 없습니다",
-    "total": "종합",
-    "goalTip": "목표 개수를 설정하면 하루 동안 달성해야 할 포모도로 사이클 수를 정할 수 있습니다."
-  },
-  "premium": {
-    "analysis": "세션 인사이트",
-    "unlock": "프리미엄 해제",
-    "details": "상세 분석 보기",
-    "insights": "생산성 인사이트",
-    "focus": "집중력",
-    "consistency": "꾸준함",
-    "efficiency": "효율성",
-    "recommendation": "완료된 세션과 집중 주기를 바탕으로 산출된 실시간 생산성 지표입니다."
-  },
-  "notifications": {
-    "workComplete": "작업 시간이 끝났습니다!",
-    "breakComplete": "휴식 시간이 끝났습니다!",
-    "longBreakComplete": "긴 휴식 시간이 끝났습니다!"
-  },
-  "goals": {
-    "title": "오늘의 목표",
-    "setGoal": "목표 설정",
-    "targetPomodoros": "목표 포모도로 수",
-    "save": "저장",
-    "progress": "진행률"
-  },
-  "messages": {
-    "cycleComplete": "한 사이클을 완료했습니다!",
-    "longBreakTime": "긴 휴식 시간입니다!",
-    "goalReached": "목표를 달성했습니다! 축하합니다!",
-    "offline": "오프라인 상태입니다"
-  },
-  "related": {
-    "title": "더 많은 콘텐츠",
-    "todoList": "할 일 목록",
-    "routinePlanner": "루틴 플래너",
-    "habitTracker": "습관 트래커",
-    "detoxTimer": "디톡스 타이머",
-    "stressCheck": "스트레스 체크",
-    "ddayCounter": "D-Day 카운터",
-    "workStyle": "업무 스타일 테스트"
-  },
-  "about": {
-    "summaryTitle": "포모도로 집중 과학 가이드: 울트라디안 리듬 & FAQ",
-    "methodDesc": "포모도로 기법(Pomodoro Technique)은 프란체스코 치릴로가 고안한 과학적 시간 관리법으로, 25분의 고도 집중과 5분의 인지 휴식을 주기적으로 반복합니다.",
-    "boundary": "생산성 안내: 본 타이머는 인지 피로를 줄이고 지속 가능한 집중 습관을 돕는 교육용 도구입니다. 개인의 컨디션에 맞춰 집중 시간을 조절하세요.",
-    "benefitsHeading": "구조화된 집중의 3대 핵심 원칙",
-    "rule25": "25분 몰입 스프린트:",
-    "desc25": "멀티태스킹과 알림을 차단하고 오직 한 가지 핵심 작업에만 주의력을 집중합니다.",
-    "rule5": "5분 뇌 휴식:",
-    "desc5": "화면에서 눈을 떼고 가벼운 스트레칭을 통해 전두엽의 도파민과 인지 자원을 재충전합니다.",
-    "rule4Cycles": "4세션 완료 후 긴 휴식:",
-    "desc4Cycles": "4회 포모도로 완료 후 15~30분의 긴 휴식을 취해 번아웃을 예방합니다.",
-    "faqTitle": "자주 묻는 질문 (FAQ)",
-    "faq1Q": "Q: 왜 25분이 표준 포모도로 시간인가요?",
-    "faq1A": "A: 심리적 시작 장벽을 낮춰 미루는 습관을 방지하고, 주의력이 분산되기 전에 몰입 상태(Flow)를 유지할 수 있는 이상적인 시간대이기 때문입니다.",
-    "faq2Q": "Q: 울트라디안 리듬(Ultradian Rhythm)과 휴식의 과학적 연관성은?",
-    "faq2A": "A: 인간의 뇌파는 약 90분 주기의 기본 휴식-활동 주기(BRAC)를 따르며, 주기적인 5분 휴식은 신경 세포의 피로 누적을 효과적으로 방지합니다.",
-    "faq3Q": "Q: 작업 환경에 맞게 시간을 변경할 수 있나요?",
-    "faq3A": "A: 가능합니다. 설정 메뉴에서 업무 강도나 학습 스타일에 맞춰 집중 시간(예: 50분)과 휴식 시간을 자유롭게 커스텀할 수 있습니다.",
-    "faq4Q": "Q: 타이머 기록과 개인 통계가 서버에 전송되나요?",
-    "faq4A": "A: 절대 전송되지 않습니다. 모든 완료 세션과 통계는 기기의 로컬 저장소(localStorage)에만 안전하게 보관됩니다.",
-    "reviewDate": "콘텐츠 검수: 2026년 11월",
-    "reviewTeam": "DopaBrain 편집"
-  },
-  "share": {
-    "saveCard": "집중 카드 저장",
-    "savingCard": "카드 생성 중...",
-    "savedCard": "집중 카드가 저장되었습니다!",
-    "shareX": "X에 공유",
-    "shareUrl": "링크 복사",
-    "copiedUrl": "포모도로 링크가 복사되었습니다!",
-    "tweetText": "DopaBrain 포모도로 타이머로 몰입 스프린트와 회복 루틴을 관리해 보세요.",
-    "cardBadge": "DOPABRAIN 포모도로 타이머",
-    "cardTitle": "포모도로 집중 리듬",
-    "cardSubtitle": "의도적 몰입과 회복 사이클",
-    "cardFocusRhythm": "구조화된 몰입 스프린트",
-    "cardSessionsLabel": "오늘 상태",
-    "cardGoalLabel": "집중 모드",
-    "cardCta": "dopabrain.com/pomodoro-timer에서 무료로 시작"
-  },
-  "curated": {
-    "title": "몰입과 시간 관리 추천 도서",
-    "subtitle": "산만함을 줄이고 깊은 집중력을 기르는 검증된 필독서",
-    "badge": "추천 도서",
-    "affiliateNote": "도서 링크에는 DopaBrain 무료 도구 운영을 지원하는 제휴 링크가 포함됩니다.",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "딥 워크 (Deep Work)",
-        "author": "Cal Newport",
-        "note": "방해 요소를 차단하고 고밀도 지적 집중을 설계하는 실천 전략.",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "포모도로 테크닉 (The Pomodoro Technique)",
-        "author": "Francesco Cirillo",
-        "note": "25분 집중과 5분 휴식 사이클을 창안한 원조 타임박싱 매뉴얼.",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "본문으로 건너뛰기"
-  },
-  "nextStep": {
-    "label": "추천 다음 단계",
-    "title": "스트레스 레벨 테스트 & 7일 플랜",
-    "desc": "5가지 영역의 스트레스 균형을 점검하고 맞춤형 7일 회복 플랜을 받아보세요.",
-    "cta": "스트레스 테스트 →"
-  },
-  "head": {
-    "title": "포모도로 타이머 | DopaBrain",
-    "description": "생산성 향상 타이머. 가입 없이 브라우저에서 무료로 이용할 수 있어요."
-  }
+ "meta": {
+  "title": "포모도로 타이머 | DopaBrain",
+  "description": "할 일 하나를 정하고 거북이와 함께 집중하는 타이머예요."
+ },
+ "app": {
+  "title": "포모도로 타이머",
+  "lead": "할 일 하나를 정하고, 거북이가 언덕을 다 건널 때까지만 해 보세요.",
+  "task": "무엇을 할까요? 안 적어도 돼요",
+  "start": "시작",
+  "pause": "일시정지",
+  "resume": "재개",
+  "stop": "여기까지 하기",
+  "paused": "멈췄어요",
+  "noise": "배경 소리",
+  "saved": "기록은 이 브라우저에만 남아요. 페이지를 닫았다 와도 시간은 이어져요."
+ },
+ "run": {
+  "endFocus": "{time}에 쉬어요",
+  "endRest": "{time}까지 쉬어요",
+  "doneFocus": "{m}분 집중했어요!",
+  "rest": "{m}분 쉬기",
+  "skip": "쉬지 않고 계속하기",
+  "doneRest": "쉬는 시간이 끝났어요",
+  "nextFocus": "다음 집중 시작"
+ },
+ "log": {
+  "today": "오늘 한 일",
+  "total": "집중 {n}번, 모두 {m}분",
+  "focus": "집중",
+  "week": "최근 7일 동안 집중한 시간(분)"
+ },
+ "set": {
+  "title": "설정",
+  "preset": "집중 시간과 쉬는 시간(분)",
+  "work": "작업 시간 (분)",
+  "rest": "휴식 시간 (분)",
+  "long": "긴 휴식 시간 (분)",
+  "rounds": "긴 휴식까지 사이클 수",
+  "notify": "알림 활성화",
+  "sound": "완료 알림음",
+  "auto": "다음 시간을 자동으로 시작하기",
+  "awake": "집중하는 동안 화면 켜 두기",
+  "blocked": "브라우저 설정에서 이 사이트의 알림이 꺼져 있어요."
+ },
+ "tip": {
+  "title": "쉬는 동안 해 보세요",
+  "list": [
+   "창밖의 가장 먼 곳을 바라보세요.",
+   "일어나서 어깨를 크게 열 번 돌려 보세요.",
+   "물 한 잔을 천천히 마셔 보세요.",
+   "숨을 넷 세며 들이마시고 여섯 세며 내쉬어 보세요.",
+   "방 안을 한 바퀴 걸어 보세요.",
+   "두 손을 비벼 따뜻하게 한 뒤 눈 위에 얹어 보세요.",
+   "책상에서 필요 없는 물건 하나를 치워 보세요.",
+   "좋아하는 노래를 한 곡만 들어 보세요."
+  ]
+ },
+ "faq": {
+  "q1": "꼭 25분이어야 하나요?",
+  "a1": "아니요. 25분은 이 방법을 만든 프란체스코 치릴로가 고른 길이예요. 15분이나 50분이 더 편하면 그렇게 하세요.",
+  "q2": "포모도로는 어떻게 하나요?",
+  "a2": "할 일을 하나 고르고 타이머가 울릴 때까지 그 일만 하세요. 짧게 쉬고 다시 시작해요. 네 번을 마치면 길게 쉬어요."
+ },
+ "share": {
+  "button": "타이머 공유하기",
+  "copied": "복사됨!",
+  "error": "링크를 복사하지 못했어요. 주소창의 주소를 복사해 주세요."
+ },
+ "next": {
+  "title": "쉬는 시간에 해 볼 것",
+  "noise": "백색소음 플레이어",
+  "noiseLine": "집중/수면용 배경음",
+  "tarot": "오늘의 타로 운세",
+  "animal": "내면 동물 테스트",
+  "detox": "디지털 디톡스 타이머"
+ },
+ "books": {
+  "title": "몰입과 시간 관리 추천 도서",
+  "note": "도서 링크에는 DopaBrain 무료 도구 운영을 지원하는 제휴 링크가 포함됩니다.",
+  "list": [
+   {
+    "title": "딥 워크 (Deep Work)",
+    "author": "Cal Newport",
+    "line": "방해 요소를 차단하고 고밀도 지적 집중을 설계하는 실천 전략."
+   },
+   {
+    "title": "포모도로 테크닉 (The Pomodoro Technique)",
+    "author": "Francesco Cirillo",
+    "line": "25분 집중과 5분 휴식 사이클을 창안한 원조 타임박싱 매뉴얼."
+   }
+  ]
+ },
+ "ui": {
+  "skip": "본문으로 건너뛰기",
+  "theme": "화면 밝기 바꾸기",
+  "lang": "언어 바꾸기",
+  "home": "DopaBrain 홈"
+ }
 }

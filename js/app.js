@@ -1,870 +1,356 @@
-// Pomodoro Timer Application
-class PomodoroTimer {
-  constructor() {
-    // 설정
-    this.workTime = 25 * 60; // 기본 25분
-    this.breakTime = 5 * 60; // 기본 5분
-    this.longBreakTime = 15 * 60; // 기본 15분
-    this.cycleCount = 4; // 4 사이클 후 긴 휴식
+// Focus timer. The end time is stored, so closing the page or a sleeping tab never stops the count.
+// Tasks and the log stay in this browser: they are not in the address, the shared text or any event.
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const t = key => i18n.t(key);
+  const root = document.documentElement;
+  const MINUTE = 60000;
+  const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (_) { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) { /* storage is off */ } };
 
-    // 상태
-    this.timeRemaining = this.workTime;
-    this.isRunning = false;
-    this.isWorkMode = true;
-    this.currentCycle = 1;
-    this.completedToday = 0;
-    this.todayGoal = 8;
-    this.timerInterval = null;
-    this.progress = 0;
-    this.hasTrackedStart = false;
-
-    // 알림 설정
-    this.notificationEnabled = true;
-    this.soundEnabled = true;
-
-    // DOM 요소
-    this.timerTime = document.getElementById('timer-time');
-    this.timerLabel = document.getElementById('timer-label');
-    this.timerPeriod = document.getElementById('timer-period');
-    this.cycleDisplay = document.getElementById('cycle-display');
-    this.completedDisplay = document.getElementById('completed-display');
-    this.goalDisplay = document.getElementById('goal-display');
-    this.timerCircle = document.querySelector('.timer-circle');
-    this.startBtn = document.getElementById('start-btn');
-    this.pauseBtn = document.getElementById('pause-btn');
-    this.resetBtn = document.getElementById('reset-btn');
-    this.settingsBtn = document.getElementById('settings-btn');
-    this.statsBtn = document.getElementById('stats-btn');
-    this.focusBtn = document.getElementById('focus-btn');
-
-    // 모달
-    this.settingsModal = document.getElementById('settings-modal');
-    this.statsModal = document.getElementById('stats-modal');
-    this.premiumModal = document.getElementById('premium-modal');
-    this.goalModal = document.getElementById('goal-modal');
-
-    this.init();
+  const sent = new Set();
+  function track(name, detail = {}) {
+    if (sent.has(name) || typeof gtag !== "function") return;
+    sent.add(name);
+    gtag("event", name, { app_name: "pomodoro-timer", app_language: i18n.currentLang, ...detail });
   }
 
-  async init() {
-    // i18n 초기화
+  const LIMITS = { work: [1, 180], rest: [1, 60], long: [1, 90], cycle: [2, 10] };
+  const FLAGS = ["sound", "auto", "awake", "notify"];
+  const old = read("pomodoroSettings", {});
+  const set = {
+    work: 25, rest: 5, long: 15, cycle: 4, sound: true, auto: false, awake: true, notify: false,
+    ...(old.workTime ? { work: old.workTime / 60, rest: old.breakTime / 60, long: old.longBreakTime / 60, cycle: old.cycleCount, sound: old.soundEnabled !== false } : {}),
+    ...read("pomodoro_set_v2", {})
+  };
+  for (const [key, [low, high]] of Object.entries(LIMITS)) set[key] = Math.min(high, Math.max(low, Math.round(Number(set[key])) || low));
+
+  // mode: focus | rest. step: ready | run | pause | done.
+  const fresh = () => ({ mode: "focus", step: "ready", length: set.work * MINUTE, end: 0, left: set.work * MINUTE, round: 0, task: "" });
+  let state = { ...fresh(), ...read("pomodoro_state_v2", {}) };
+  let log = read("pomodoro_log_v2", null) || importOldLog();
+  const save = () => write("pomodoro_state_v2", state);
+
+  function importOldLog() {
+    const found = [];
+    for (let i = 6; i >= 0; i -= 1) {
+      const day = new Date(Date.now() - i * 86400000);
+      const count = Math.min(20, read(`stats-${day.toISOString().slice(0, 10)}`, {}).count || 0);
+      for (let n = 0; n < count; n += 1) found.push({ at: day.getTime(), m: set.work, full: true, task: "" });
+    }
+    return found;
+  }
+  function addLog(minutes, at, full) {
+    log = [...log, { at, m: minutes, full, task: state.task }].filter(x => x.at > Date.now() - 30 * 86400000).slice(-500);
+    write("pomodoro_log_v2", log);
+  }
+
+  const left = () => state.step === "run" ? Math.max(0, state.end - Date.now()) : state.left;
+  const clock = ms => { const s = Math.ceil(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+  const hour = at => new Intl.DateTimeFormat(i18n.currentLang, { hour: "numeric", minute: "2-digit" }).format(at);
+  const minutes = m => new Intl.NumberFormat(i18n.currentLang, { style: "unit", unit: "minute", unitDisplay: "short" }).format(m);
+  const longNext = () => state.round > 0 && state.round % set.cycle === 0;
+  const restLength = () => longNext() ? set.long : set.rest;
+
+  function begin(mode) {
+    const length = (mode === "focus" ? set.work : restLength()) * MINUTE;
+    if (mode === "focus" && longNext()) state.round = 0;
+    state = { ...state, mode, step: "run", length, left: length, end: Date.now() + length };
+    if (mode === "focus") track("test_start"); else newTip();
+    running();
+  }
+  function running() {
+    save();
+    wakeAudio();
+    holdScreen();
+    ticker(true);
+    render();
+  }
+  function pause() {
+    state.left = left();
+    state.step = "pause";
+    save();
+    ticker(false);
+    releaseScreen();
+    noise(false);
+    render();
+  }
+  function resume() {
+    state.end = Date.now() + state.left;
+    state.step = "run";
+    running();
+  }
+  function stop() {
+    const spent = Math.floor((state.length - left()) / MINUTE);
+    if (state.mode === "focus" && state.step !== "done" && spent >= 1) addLog(spent, Date.now(), false);
+    state = { ...fresh(), task: state.task };
+    save();
+    ticker(false);
+    releaseScreen();
+    noise(false);
+    render();
+  }
+  // A timer that ended while the page was closed is counted at the time it really ended.
+  function finish(late) {
+    const at = state.end;
+    state.step = "done";
+    state.left = 0;
+    if (state.mode === "focus") {
+      state.round += 1;
+      addLog(Math.round(state.length / MINUTE), at, true);
+      track("test_complete");
+      track("pomodoro_complete");
+    }
+    save();
+    ticker(false);
+    const text = doneText();
+    if (!late) {
+      if (set.sound) bell();
+      if (set.notify && "Notification" in window && Notification.permission === "granted") {
+        try { new Notification(t("app.title"), { body: text, icon: "icon-192.svg", tag: "pomodoro" }); } catch (_) { /* phones only allow this from a service worker */
+          navigator.serviceWorker?.ready.then(worker => worker.showNotification(t("app.title"), { body: text, icon: "icon-192.svg", tag: "pomodoro" })).catch(() => {});
+        }
+      }
+      if (set.auto) { begin(state.mode === "focus" ? "rest" : "focus"); $("live").textContent = text; return; }
+    }
+    noise(false);
+    releaseScreen();
+    render();
+    $("live").textContent = text;
+  }
+  const doneText = () => state.mode === "focus" ? t("run.doneFocus").replace("{m}", Math.round(state.length / MINUTE)) : t("run.doneRest");
+
+  // A worker keeps ticking every second in tabs that are in the background.
+  let worker = null, timer = 0;
+  function ticker(on) {
+    clearInterval(timer);
+    worker?.terminate();
+    worker = null;
+    if (!on) return;
     try {
-      await i18n.initialize();
-    } catch (e) {
-      console.warn('i18n init failed:', e);
-    }
-
-    // 저장된 데이터 로드
-    this.loadData();
-
-    // 이벤트 리스너 설정
-    this.setupEventListeners();
-
-    // Service Worker 등록
-    this.registerServiceWorker();
-
-    // 초기 UI 업데이트
-    this.updateDisplay();
-    this.updateStats();
-    this.updateLangMenu();
-    this.renderCuratedResources();
+      const url = URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 500)"], { type: "text/javascript" }));
+      worker = new Worker(url);
+      URL.revokeObjectURL(url);
+      worker.onmessage = tick;
+    } catch (_) { /* the plain timer below is enough */ }
+    timer = setInterval(tick, 1000);
+  }
+  function tick() {
+    if (state.step !== "run") return;
+    if (left() <= 0) finish(false); else renderTime();
   }
 
-  setupEventListeners() {
-    // 타이머 컨트롤 버튼
-    this.startBtn.addEventListener('click', () => this.start());
-    this.pauseBtn.addEventListener('click', () => this.pause());
-    this.resetBtn.addEventListener('click', () => this.reset());
-    this.settingsBtn.addEventListener('click', () => this.openSettings());
-    this.statsBtn.addEventListener('click', () => this.openStats());
-    this.focusBtn.addEventListener('click', () => this.toggleFocusMode());
-
-    // 모달 닫기
-    document.querySelectorAll('.modal-close').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.target.closest('.modal').classList.remove('active');
-      });
-    });
-
-    // 설정 저장
-    document.getElementById('settings-save')?.addEventListener('click', () => this.saveSettings());
-    document.getElementById('goal-save')?.addEventListener('click', () => this.saveGoal());
-
-    // 언어 선택기
-    document.getElementById('lang-toggle')?.addEventListener('click', () => {
-      const menu = document.getElementById('lang-menu');
-      menu.classList.toggle('hidden');
-    });
-
-    document.querySelectorAll('.lang-option').forEach(btn => {
-      btn.addEventListener('click', async (e) => {
-        const lang = e.target.dataset.lang;
-        await i18n.setLanguage(lang);
-        this.updateLangMenu();
-        document.getElementById('lang-menu').classList.add('hidden');
-        this.updateDisplay();
-        this.renderCuratedResources();
-      });
-    });
-
-    document.getElementById('saveCardBtn')?.addEventListener('click', () => this.generateStoryCard());
-    document.getElementById('shareTwitterBtn')?.addEventListener('click', () => this.shareOnX());
-    document.getElementById('shareUrlBtn')?.addEventListener('click', () => this.copyShareUrl('button'));
-
-    // 키보드 단축키
-    document.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') {
-        e.preventDefault();
-        if (this.isRunning) {
-          this.pause();
-        } else {
-          this.start();
-        }
-      }
-    });
-
-    // 페이지 숨김 감지
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && this.isRunning) {
-        // 페이지가 숨겨졌을 때 백그라운드에서 계속 실행
-      }
+  let audio = null, sea = null;
+  function wakeAudio() {
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (_) { /* no sound here */ }
+  }
+  function bell() {
+    if (!audio) return;
+    [[0, 660], [0.35, 880], [0.7, 990]].forEach(([wait, pitch]) => {
+      const tone = audio.createOscillator(), volume = audio.createGain(), from = audio.currentTime + wait;
+      tone.frequency.value = pitch;
+      volume.gain.setValueAtTime(0.0001, from);
+      volume.gain.exponentialRampToValueAtTime(0.28, from + 0.03);
+      volume.gain.exponentialRampToValueAtTime(0.0001, from + 1.4);
+      tone.connect(volume).connect(audio.destination);
+      tone.start(from);
+      tone.stop(from + 1.5);
     });
   }
-
-  registerServiceWorker() {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
-    }
+  // Soft brown noise, made here so that nothing has to be downloaded.
+  function noise(on) {
+    if (on && !sea) {
+      wakeAudio();
+      if (!audio) return;
+      const buffer = audio.createBuffer(1, audio.sampleRate * 8, audio.sampleRate), data = buffer.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < data.length; i += 1) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3; }
+      const fade = 4000;
+      for (let i = 0; i < fade; i += 1) data[data.length - fade + i] = data[data.length - fade + i] * (1 - i / fade) + data[0] * (i / fade);
+      const source = audio.createBufferSource(), volume = audio.createGain();
+      source.buffer = buffer;
+      source.loop = true;
+      volume.gain.value = 0.35;
+      source.connect(volume).connect(audio.destination);
+      source.start();
+      sea = source;
+    } else if (!on && sea) { sea.stop(); sea = null; }
+    $("noise-btn").setAttribute("aria-pressed", String(Boolean(sea)));
   }
 
-  start() {
-    if (this.isRunning) return;
+  let lock = null;
+  async function holdScreen() {
+    if (!set.awake || lock || state.step !== "run" || !navigator.wakeLock) return;
+    try { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); } catch (_) { /* low battery or hidden tab */ }
+  }
+  function releaseScreen() { lock?.release().catch(() => {}); lock = null; }
 
-    this.isRunning = true;
-    if (!this.hasTrackedStart) {
-      this.hasTrackedStart = true;
-      if (typeof gtag === 'function') {
-        gtag('event', 'test_start', {
-          app_name: 'pomodoro-timer',
-          mode: this.isWorkMode ? 'work' : 'break',
-          lang: i18n.getCurrentLanguage()
-        });
-      }
-    }
-    this.startBtn.style.display = 'none';
-    this.pauseBtn.style.display = 'flex';
-    this.pauseBtn.textContent = i18n.t('buttons.pause');
+  let tip = 0;
+  function newTip() { tip = (tip + 1 + Math.floor(Math.random() * 6)) % 8; }
 
-    this.timerInterval = setInterval(() => {
-      this.timeRemaining--;
-
-      if (this.timeRemaining <= 0) {
-        this.complete();
-      }
-
-      this.updateDisplay();
-    }, 1000);
-
-    // 배터리 최적화를 위해 기기가 활성 상태일 때만 실행
-    if (navigator.wakeLock) {
-      navigator.wakeLock.request('screen').catch(() => {});
-    }
+  const HILL = [[46, 192], [320, 50], [594, 192]];
+  function renderTime() {
+    const now = left(), part = state.length ? 1 - now / state.length : 0;
+    $("timer-time").textContent = clock(now);
+    const walked = state.mode === "focus" ? part : 1, drawn = state.mode === "focus" ? part : 1 - part;
+    const at = axis => (1 - walked) ** 2 * HILL[0][axis] + 2 * walked * (1 - walked) * HILL[1][axis] + walked ** 2 * HILL[2][axis];
+    const lean = Math.atan2(2 * (1 - walked) * (HILL[1][1] - HILL[0][1]) + 2 * walked * (HILL[2][1] - HILL[1][1]), 2 * (1 - walked) * 274 + 2 * walked * 274) * 180 / Math.PI;
+    const x = Math.min(546, Math.max(66, at(0)));
+    $("turtle").setAttribute("transform", `translate(${x.toFixed(1)} ${at(1).toFixed(1)}) rotate(${(lean * 0.8).toFixed(1)}) translate(-60 -82)`);
+    $("trail").style.strokeDasharray = `${drawn.toFixed(4)} 2`;
+    $("trail").style.opacity = drawn > 0.004 ? 1 : 0;
+    document.title = state.step === "run" ? `${clock(now)} | ${t("app.title")}` : t("meta.title");
   }
 
-  pause() {
-    if (!this.isRunning) return;
-
-    this.isRunning = false;
-    clearInterval(this.timerInterval);
-
-    this.pauseBtn.style.display = 'none';
-    this.startBtn.style.display = 'flex';
-    this.startBtn.textContent = i18n.t('buttons.resume');
-  }
-
-  reset() {
-    this.isRunning = false;
-    this.hasTrackedStart = false;
-    clearInterval(this.timerInterval);
-
-    this.isWorkMode = true;
-    this.timeRemaining = this.workTime;
-
-    this.startBtn.style.display = 'flex';
-    this.pauseBtn.style.display = 'none';
-    this.startBtn.textContent = i18n.t('buttons.start');
-
-    this.updateDisplay();
-  }
-
-  complete() {
-    clearInterval(this.timerInterval);
-    this.isRunning = false;
-    this.hasTrackedStart = false;
-
-    const completedMode = this.isWorkMode ? 'focus_cycle_complete' : 'break_cycle_complete';
-    if (typeof gtag === 'function') {
-      const lang = i18n.getCurrentLanguage();
-      gtag('event', 'test_complete', {
-        app_name: 'pomodoro-timer',
-        result_type: completedMode,
-        lang
-      });
-      gtag('event', 'pomodoro_complete', {
-        app_name: 'pomodoro-timer',
-        result_type: completedMode,
-        lang
-      });
-    }
-
-    // 알림음
-    if (this.soundEnabled) {
-      this.playNotificationSound();
-    }
-
-    // 브라우저 알림
-    if (this.notificationEnabled && 'Notification' in window) {
-      if (Notification.permission === 'granted') {
-        const title = this.isWorkMode ?
-          i18n.t('notifications.workComplete') :
-          i18n.t('notifications.breakComplete');
-
-        new Notification(i18n.t('app.title'), { body: title });
-      }
-    }
-
-    if (this.isWorkMode) {
-      // 작업 완료
-      this.completedToday++;
-      this.currentCycle++;
-
-      // 사이클 완료 확인
-      if (this.currentCycle > this.cycleCount) {
-        this.isWorkMode = false;
-        this.timeRemaining = this.longBreakTime;
-
-        if (this.notificationEnabled && 'Notification' in window) {
-          if (Notification.permission === 'granted') {
-            new Notification(i18n.t('app.title'), {
-              body: i18n.t('messages.longBreakTime')
-            });
-          }
-        }
-      } else {
-        // 일반 휴식
-        this.isWorkMode = false;
-        this.timeRemaining = this.breakTime;
-      }
-    } else {
-      // 휴식 완료
-      if (this.currentCycle > this.cycleCount) {
-        this.currentCycle = 1;
-      }
-      this.isWorkMode = true;
-      this.timeRemaining = this.workTime;
-    }
-
-    this.saveData();
-    this.updateDisplay();
-
-    this.startBtn.textContent = i18n.t('buttons.start');
-    this.pauseBtn.style.display = 'none';
-    this.startBtn.style.display = 'flex';
-
-    // 목표 달성 확인
-    if (this.completedToday >= this.todayGoal) {
-      this.showGoalReached();
-    }
-  }
-
-  playNotificationSound() {
-    // Web Audio API로 간단한 비프음 생성
-    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    const oscillator = audioContext.createOscillator();
-    const gainNode = audioContext.createGain();
-
-    oscillator.connect(gainNode);
-    gainNode.connect(audioContext.destination);
-
-    oscillator.frequency.value = 800;
-    oscillator.type = 'sine';
-
-    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + 0.5);
-  }
-
-  updateDisplay() {
-    // 시간 표시
-    const minutes = Math.floor(this.timeRemaining / 60);
-    const seconds = this.timeRemaining % 60;
-    this.timerTime.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-
-    // 진행률 계산
-    const totalTime = this.isWorkMode ? this.workTime : this.breakTime;
-    this.progress = 1 - (this.timeRemaining / totalTime);
-    this.timerCircle.style.setProperty('--progress', Math.min(this.progress, 1));
-
-    // 라벨 업데이트
-    if (this.isWorkMode) {
-      this.timerLabel.textContent = i18n.t('timer.work');
-    } else {
-      if (this.currentCycle > this.cycleCount) {
-        this.timerLabel.textContent = i18n.t('timer.longBreak');
-      } else {
-        this.timerLabel.textContent = i18n.t('timer.break');
-      }
-    }
-
-    // 브라우저 탭 제목 업데이트
-    document.title = `${this.timerTime.textContent} - ${i18n.t('app.title')}`;
-  }
-
-  updateStats() {
-    // 통계 업데이트
-    const today = new Date().toISOString().split('T')[0];
-    const stats = JSON.parse(localStorage.getItem(`stats-${today}`) || '{}');
-
-    this.cycleDisplay.textContent = this.completedToday;
-    this.completedDisplay.textContent = this.completedToday;
-    this.goalDisplay.textContent = `${this.completedToday} / ${this.todayGoal}`;
-
-    // 주간 통계 생성
-    this.generateWeeklyStats();
-  }
-
-  generateWeeklyStats() {
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const weeklyData = [];
-
-    for (let i = 6; i >= 0; i--) {
-      const date = new Date();
-      date.setDate(date.getDate() - i);
-      const dateStr = date.toISOString().split('T')[0];
-      const count = JSON.parse(localStorage.getItem(`stats-${dateStr}`) || '{}').count || 0;
-      weeklyData.push(count);
-    }
-
-    // 차트 생성
-    const chartBars = document.querySelectorAll('.chart-bar');
-    const maxValue = Math.max(...weeklyData, 1);
-
-    chartBars.forEach((bar, index) => {
-      const percentage = (weeklyData[index] / maxValue) * 100;
-      bar.style.height = `${percentage}%`;
-      bar.setAttribute('data-value', weeklyData[index]);
-    });
-  }
-
-  openSettings() {
-    // 설정값 로드
-    document.getElementById('work-time-input').value = this.workTime / 60;
-    document.getElementById('break-time-input').value = this.breakTime / 60;
-    document.getElementById('long-break-input').value = this.longBreakTime / 60;
-    document.getElementById('cycle-count-input').value = this.cycleCount;
-    document.getElementById('notification-check').checked = this.notificationEnabled;
-    document.getElementById('sound-check').checked = this.soundEnabled;
-
-    this.settingsModal.classList.add('active');
-  }
-
-  saveSettings() {
-    this.workTime = parseInt(document.getElementById('work-time-input').value) * 60;
-    this.breakTime = parseInt(document.getElementById('break-time-input').value) * 60;
-    this.longBreakTime = parseInt(document.getElementById('long-break-input').value) * 60;
-    this.cycleCount = parseInt(document.getElementById('cycle-count-input').value);
-    this.notificationEnabled = document.getElementById('notification-check').checked;
-    this.soundEnabled = document.getElementById('sound-check').checked;
-
-    this.saveData();
-    this.reset();
-    this.settingsModal.classList.remove('active');
-
-    // 알림 권한 요청
-    if (this.notificationEnabled && 'Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
-  }
-
-  openStats() {
-    this.updateStats();
-    this.statsModal.classList.add('active');
-  }
-
-  toggleFocusMode() {
-    document.body.classList.toggle('focus-mode');
-    this.focusBtn.innerHTML = document.body.classList.contains('focus-mode') ?
-      '↙️' : '🎯';
-  }
-
-  openGoalModal() {
-    document.getElementById('goal-input').value = this.todayGoal;
-    this.goalModal.classList.add('active');
-  }
-
-  saveGoal() {
-    this.todayGoal = parseInt(document.getElementById('goal-input').value) || 8;
-    this.saveData();
-    this.goalModal.classList.remove('active');
-    this.updateStats();
-  }
-
-  showGoalReached() {
-    // 목표 달성 알림
-    const notification = document.createElement('div');
-    notification.style.cssText = `
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: linear-gradient(135deg, #00b894, #00d4aa);
-      color: white;
-      padding: 16px 24px;
-      border-radius: 12px;
-      font-weight: 600;
-      z-index: 300;
-      animation: slideDown 0.3s ease;
-    `;
-    notification.textContent = i18n.t('messages.goalReached');
-    document.body.appendChild(notification);
-
-    setTimeout(() => {
-      notification.remove();
-    }, 3000);
-  }
-
-  saveData() {
-    const today = new Date().toISOString().split('T')[0];
-    localStorage.setItem('pomodoroSettings', JSON.stringify({
-      workTime: this.workTime,
-      breakTime: this.breakTime,
-      longBreakTime: this.longBreakTime,
-      cycleCount: this.cycleCount,
-      notificationEnabled: this.notificationEnabled,
-      soundEnabled: this.soundEnabled,
-      todayGoal: this.todayGoal
+  function render() {
+    const { mode, step } = state, busy = step === "run" || step === "pause", done = step === "done";
+    if (step === "ready") state.length = state.left = set.work * MINUTE;
+    $("clock").dataset.mode = mode;
+    $("clock").dataset.step = step;
+    $("lead").hidden = step !== "ready";
+    $("ready").hidden = step !== "ready";
+    $("timer-time").hidden = done;
+    $("doneTitle").hidden = !done;
+    if (done) $("doneTitle").textContent = doneText();
+    $("until").hidden = !busy;
+    $("until").textContent = step === "pause" ? t("app.paused") : t(mode === "focus" ? "run.endFocus" : "run.endRest").replace("{time}", hour(state.end));
+    $("doing").hidden = !(state.task && busy && mode === "focus");
+    $("doing").textContent = state.task;
+    $("start-btn").textContent = done
+      ? (mode === "focus" ? t("run.rest").replace("{m}", restLength()) : t("run.nextFocus"))
+      : t(step === "run" ? "app.pause" : step === "pause" ? "app.resume" : "app.start");
+    $("stop-btn").hidden = step === "ready";
+    $("stop-btn").textContent = t(done && mode === "focus" ? "run.skip" : "app.stop");
+    $("noise-btn").hidden = done;
+    $("rounds").replaceChildren(...Array.from({ length: set.cycle }, (_, i) => {
+      const dot = document.createElement("i");
+      const filled = state.round && longNext() ? set.cycle : state.round % set.cycle;
+      dot.className = i < filled ? "full" : i === filled && mode === "focus" && busy ? "now" : "";
+      return dot;
     }));
+    document.querySelectorAll("#presets button").forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.work) === set.work && Number(button.dataset.rest) === set.rest)));
+    const resting = (mode === "rest" && busy) || (mode === "focus" && done);
+    $("tip").hidden = !resting;
+    $("tipText").textContent = t(`tip.list.${tip}`);
+    $("after").hidden = !(resting || done || log.length);
+    renderTime();
+    renderLog();
+  }
 
-    localStorage.setItem(`stats-${today}`, JSON.stringify({
-      count: this.completedToday,
-      date: today
+  function renderLog() {
+    $("log").hidden = !log.length;
+    if (!log.length) return;
+    const day = at => new Date(at).toDateString();
+    const today = log.filter(x => day(x.at) === day(Date.now()));
+    $("total").textContent = t("log.total").replace("{n}", today.filter(x => x.full).length).replace("{m}", today.reduce((sum, x) => sum + x.m, 0));
+    $("today").replaceChildren(...today.slice(-12).reverse().map(x => {
+      const line = document.createElement("li");
+      [hour(x.at), x.task || t("log.focus"), minutes(x.m)].forEach(text => { const part = document.createElement("span"); part.textContent = text; line.append(part); });
+      return line;
+    }));
+    const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - 6 + i); return d; });
+    const sums = days.map(d => log.filter(x => day(x.at) === d.toDateString()).reduce((sum, x) => sum + x.m, 0));
+    const top = Math.max(...sums, 1);
+    $("week").replaceChildren(...days.map((d, i) => {
+      const cell = document.createElement("div"), value = document.createElement("b"), bar = document.createElement("i"), name = document.createElement("span");
+      cell.setAttribute("role", "listitem");
+      value.textContent = sums[i] || "";
+      bar.style.height = `${sums[i] ? Math.max(4, sums[i] / top * 84) : 2}px`;
+      name.textContent = new Intl.DateTimeFormat(i18n.currentLang, { weekday: "short" }).format(d);
+      cell.append(value, bar, name);
+      return cell;
     }));
   }
 
-  loadData() {
-    const settings = JSON.parse(localStorage.getItem('pomodoroSettings') || '{}');
-    if (settings.workTime) {
-      this.workTime = settings.workTime;
-      this.breakTime = settings.breakTime;
-      this.longBreakTime = settings.longBreakTime;
-      this.cycleCount = settings.cycleCount;
-      this.notificationEnabled = settings.notificationEnabled ?? true;
-      this.soundEnabled = settings.soundEnabled ?? true;
-      this.todayGoal = settings.todayGoal || 8;
-    }
-
-    const today = new Date().toISOString().split('T')[0];
-    const todayStats = JSON.parse(localStorage.getItem(`stats-${today}`) || '{}');
-    this.completedToday = todayStats.count || 0;
-
-    this.timeRemaining = this.workTime;
-  }
-
-  updateLangMenu() {
-    preserveLanguageLinks();
-    const currentLang = i18n.getCurrentLanguage();
-    document.querySelectorAll('.lang-option').forEach(btn => {
-      if (btn.dataset.lang === currentLang) {
-        btn.classList.add('active');
-      } else {
-        btn.classList.remove('active');
-      }
-    });
-  }
-
-  getShareUrl() {
-    const lang = i18n.getCurrentLanguage() || 'ko';
-    return `${window.location.origin}/pomodoro-timer/?lang=${encodeURIComponent(lang)}&utm_source=share`;
-  }
-
-  showToast(message) {
-    let toast = document.getElementById('pomo-toast');
-    if (!toast) {
-      toast = document.createElement('div');
-      toast.id = 'pomo-toast';
-      toast.className = 'pomo-toast';
-      toast.setAttribute('role', 'status');
-      toast.setAttribute('aria-live', 'polite');
-      document.body.appendChild(toast);
-    }
-    toast.textContent = message;
-    toast.classList.add('visible');
-    clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => {
-      toast.classList.remove('visible');
-    }, 2200);
-  }
-
-  async copyShareUrl(methodLabel = 'clipboard') {
-    const shareUrl = this.getShareUrl();
-    const copiedText = i18n.t('share.copiedUrl') !== 'share.copiedUrl' ? i18n.t('share.copiedUrl') : 'Link copied!';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-      } catch (e) {}
-    } else {
-      const ta = document.createElement('textarea');
-      ta.value = shareUrl;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      ta.remove();
-    }
-    this.showToast(copiedText);
-    if (typeof gtag === 'function') {
-      gtag('event', 'share', {
-        method: methodLabel,
-        app_name: 'pomodoro-timer',
-        lang: i18n.getCurrentLanguage()
-      });
-    }
-  }
-
-  async shareNativeOrCopy() {
-    const shareUrl = this.getShareUrl();
-    const title = i18n.t('app.title') !== 'app.title' ? i18n.t('app.title') : document.title;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title, url: shareUrl });
-        if (typeof gtag === 'function') {
-          gtag('event', 'share', {
-            method: 'native',
-            app_name: 'pomodoro-timer',
-            lang: i18n.getCurrentLanguage()
-          });
-        }
-        return;
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
-    }
-    await this.copyShareUrl('clipboard');
-  }
-
-  shareOnX() {
-    const shareUrl = this.getShareUrl();
-    const tweetText = i18n.t('share.tweetText') !== 'share.tweetText'
-      ? i18n.t('share.tweetText')
-      : 'Structuring deep work sprints & restorative breaks with DopaBrain Pomodoro Timer.';
-    const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(shareUrl)}`;
-    window.open(intentUrl, '_blank', 'noopener,noreferrer');
-    if (typeof gtag === 'function') {
-      gtag('event', 'share', {
-        method: 'twitter',
-        app_name: 'pomodoro-timer',
-        lang: i18n.getCurrentLanguage()
-      });
-    }
-  }
-
-  generateStoryCard() {
-    const canvas = document.getElementById('shareCanvas');
-    const saveBtn = document.getElementById('saveCardBtn');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const lang = i18n.getCurrentLanguage() || 'ko';
-    const tr = (key, fallback) => {
-      const v = i18n.t(key);
-      return v && v !== key ? v : fallback;
-    };
-
-    if (saveBtn) {
-      saveBtn.disabled = true;
-      saveBtn.textContent = tr('share.savingCard', 'Creating card...');
-    }
-
-    const w = 1080;
-    const h = 1920;
-    canvas.width = w;
-    canvas.height = h;
-
-    const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#0f172a');
-    grad.addColorStop(0.5, '#1e1b4b');
-    grad.addColorStop(1, '#3b0a19');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.fillStyle = 'rgba(231, 76, 60, 0.16)';
-    ctx.beginPath();
-    ctx.arc(540, 620, 320, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(231, 76, 60, 0.75)';
-    ctx.lineWidth = 10;
-    ctx.beginPath();
-    ctx.arc(540, 620, 260, -Math.PI / 2, Math.PI * 1.15);
-    ctx.stroke();
-
-    ctx.fillStyle = '#fca5a5';
-    ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(tr('share.cardBadge', 'DOPABRAIN FOCUS TIMER'), 540, 170);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 64px system-ui, -apple-system, sans-serif';
-    ctx.fillText(tr('share.cardTitle', 'Pomodoro Focus Rhythm'), 540, 270);
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '34px system-ui, -apple-system, sans-serif';
-    ctx.fillText(tr('share.cardSubtitle', 'Intentional sprints & restorative recovery'), 540, 330);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 120px monospace';
-    ctx.fillText(this.timerTime ? this.timerTime.textContent : '25:00', 540, 645);
-
-    ctx.fillStyle = '#fca5a5';
-    ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
-    ctx.fillText(tr('share.cardFocusRhythm', 'Structured Focus Sprint'), 540, 725);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(110, 1020, 860, 420, 32);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
-    ctx.fillText(tr('share.cardSessionsLabel', 'TODAY STATUS'), 175, 1110);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 46px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`${tr('stats.completed', 'Completed')}: ${this.completedToday} / ${this.todayGoal}`, 175, 1175);
-
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 28px system-ui, -apple-system, sans-serif';
-    ctx.fillText(tr('share.cardGoalLabel', 'WORKFLOW MODE'), 175, 1295);
-    ctx.fillStyle = '#fca5a5';
-    ctx.font = 'bold 44px system-ui, -apple-system, sans-serif';
-    const modeLabel = this.isWorkMode ? tr('timer.work', 'Work Time') : tr('timer.break', 'Break Time');
-    ctx.fillText(modeLabel, 175, 1360);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 34px system-ui, -apple-system, sans-serif';
-    ctx.fillText(tr('share.cardCta', 'Try free at dopabrain.com/pomodoro-timer'), 540, 1730);
-
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '26px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`dopabrain.com/pomodoro-timer/?lang=${lang}`, 540, 1795);
-
+  async function share() {
+    const url = `https://dopabrain.com/pomodoro-timer/?lang=${i18n.currentLang}`, text = t("meta.description");
+    const native = async () => { if (!navigator.share) return false; await navigator.share({ title: t("app.title"), text, url }); return true; };
+    const copy = async () => { try { await navigator.clipboard.writeText(`${text}\n${url}`); $("share-status").textContent = t("share.copied"); return true; } catch (_) { return false; } };
     try {
-      const dataUrl = canvas.toDataURL('image/png');
-      const link = document.createElement('a');
-      link.download = 'dopabrain-pomodoro-focus.png';
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    } catch (e) {}
-
-    this.showToast(tr('share.savedCard', 'Focus card saved!'));
-    if (typeof gtag === 'function') {
-      gtag('event', 'save_image', {
-        app_name: 'pomodoro-timer',
-        result_type: this.isWorkMode ? 'work_sprint' : 'recovery_break',
-        lang
-      });
-    }
-
-    if (saveBtn) {
-      setTimeout(() => {
-        saveBtn.disabled = false;
-        saveBtn.textContent = tr('share.saveCard', 'Save Focus Card');
-      }, 600);
+      const done = matchMedia("(pointer: coarse)").matches ? await native() || await copy() : await copy() || await native();
+      if (done) track("share"); else $("share-status").textContent = t("share.error");
+    } catch (error) {
+      if (error.name !== "AbortError") $("share-status").textContent = t("share.error");
     }
   }
 
-  renderCuratedResources() {
-    const container = document.getElementById('curated-resources-card');
-    if (!container) return;
-
-    const curated = i18n.t('curated');
-    if (!curated || typeof curated !== 'object' || !Array.isArray(curated.books)) return;
-
-    const lang = i18n.getCurrentLanguage() || 'ko';
-    container.textContent = '';
-
-    const header = document.createElement('div');
-    header.className = 'curated-resources-header';
-    const titleEl = document.createElement('h3');
-    titleEl.className = 'curated-resources-title';
-    titleEl.textContent = curated.title || '';
-    const subEl = document.createElement('p');
-    subEl.className = 'curated-resources-subtitle';
-    subEl.textContent = curated.subtitle || '';
-    header.appendChild(titleEl);
-    header.appendChild(subEl);
-
-    const list = document.createElement('div');
-    list.className = 'curated-resources-list';
-
-    curated.books.forEach((book) => {
-      const link = document.createElement('a');
-      link.className = 'curated-book-link';
-      link.href = book.url;
-      link.target = '_blank';
-      link.rel = 'sponsored noopener noreferrer';
-
-      const meta = document.createElement('div');
-      meta.className = 'curated-book-meta';
-
-      const bTitle = document.createElement('span');
-      bTitle.className = 'curated-book-title';
-      bTitle.textContent = book.title || '';
-
-      const bAuthor = document.createElement('span');
-      bAuthor.className = 'curated-book-author';
-      bAuthor.textContent = book.author || '';
-
-      const bNote = document.createElement('span');
-      bNote.className = 'curated-book-note';
-      bNote.textContent = book.note || '';
-
-      meta.appendChild(bTitle);
-      meta.appendChild(bAuthor);
-      meta.appendChild(bNote);
-
-      const badge = document.createElement('span');
-      badge.className = 'curated-book-badge';
-      badge.textContent = curated.badge || 'Book';
-
-      link.appendChild(meta);
-      link.appendChild(badge);
-
-      link.addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-          gtag('event', 'curated_resource_click', {
-            app_name: 'pomodoro-timer',
-            resource_type: 'book',
-            item_id: book.id || 'book',
-            lang
-          });
-        }
-      });
-
-      list.appendChild(link);
-    });
-
-    const noteEl = document.createElement('p');
-    noteEl.className = 'curated-affiliate-note';
-    noteEl.textContent = curated.affiliateNote || '';
-
-    container.appendChild(header);
-    container.appendChild(list);
-    container.appendChild(noteEl);
+  function fillSettings() {
+    for (const key of Object.keys(LIMITS)) $(key).value = set[key];
+    for (const key of FLAGS) $(key).checked = set[key];
   }
-}
+  function changed() { write("pomodoro_set_v2", set); render(); }
 
-// 앱 시작
-document.addEventListener('DOMContentLoaded', () => {
-  try {
-    const app = new PomodoroTimer();
-    preserveLanguageLinks();
-  } catch(e) {
-    console.error('Init error:', e);
-  } finally {
-    const loader = document.getElementById('app-loader');
-    if (loader) {
-        loader.classList.add('hidden');
-        setTimeout(() => loader.remove(), 300);
-    }
-  }
-});
-
-function preserveLanguageLinks() {
-  try {
-    const lang = (window.i18n && typeof window.i18n.getCurrentLanguage === 'function' ? window.i18n.getCurrentLanguage() : null) || new URLSearchParams(window.location.search).get('lang') || 'ko';
-    document.querySelectorAll('.related-card, a[href^="/stress-check/"], a[href^="/detox-timer/"]').forEach(function(a) {
-      const href = a.getAttribute('href');
-      if (!href || href.startsWith('/portal/')) return;
-      const url = new URL(href, window.location.origin);
-      if (lang) {
-        url.searchParams.set('lang', lang);
-      }
-      url.searchParams.set('source', 'pomodoro_timer_result');
-      a.setAttribute('href', url.pathname + url.search + url.hash);
-
-      if (!a.__ctaBound) {
-        a.__ctaBound = true;
-        a.addEventListener('click', function() {
-          const liveLang = (window.i18n && typeof window.i18n.getCurrentLanguage === 'function' ? window.i18n.getCurrentLanguage() : null) || new URLSearchParams(window.location.search).get('lang') || 'ko';
-          if (typeof gtag === 'function') {
-            gtag('event', 'content_cta_click', {
-              cta_surface: 'related_tools',
-              destination: a.getAttribute('href'),
-              source: 'pomodoro_timer_result',
-              lang: liveLang
-            });
-          }
-        });
-      }
-    });
-  } catch (e) {}
-}
-
-// 마이크로인터랙션: 버튼 클릭 시 리플 효과
-document.addEventListener('click', (e) => {
-  if (e.target.closest('.btn')) {
-    const btn = e.target.closest('.btn');
-    const ripple = document.createElement('span');
-    const rect = btn.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    const x = e.clientX - rect.left - size / 2;
-    const y = e.clientY - rect.top - size / 2;
-
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = x + 'px';
-    ripple.style.top = y + 'px';
-  }
-});
-
-// 오프라인/온라인 상태 이벤트 훅
-window.addEventListener('offline', () => {});
-window.addEventListener('online', () => {});
-
-// 배터리 상태 감지 (선택사항)
-if (navigator.getBattery) {
-  navigator.getBattery().then(battery => {
-    battery.addEventListener('levelchange', () => {
-      // 배터리 낮으면 타이머 활동성 조정 가능
-    });
+  const themeIcon = () => { $("themeToggle").textContent = root.dataset.theme === "light" ? "🌙" : "☀️"; };
+  try { root.dataset.theme = localStorage.getItem("theme") || root.dataset.theme; } catch (_) { /* storage is off */ }
+  themeIcon();
+  $("themeToggle").addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (_) { /* storage is off */ }
+    themeIcon();
   });
-}
-
-// Theme Toggle
-const themeToggle = document.getElementById('theme-toggle');
-if (themeToggle) {
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  if (savedTheme === 'light') {
-    document.body.classList.add('light-mode');
+  const menu = $("langMenu");
+  const openMenu = open => { menu.hidden = !open; $("langBtn").setAttribute("aria-expanded", String(open)); };
+  $("langBtn").addEventListener("click", () => openMenu(menu.hidden));
+  document.addEventListener("click", event => { if (!event.target.closest(".pm-lang")) openMenu(false); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && !menu.hidden) { openMenu(false); $("langBtn").focus(); } });
+  function syncLanguage() {
+    document.querySelectorAll("[data-target-slug]").forEach(link => { link.href = `${link.pathname}?lang=${i18n.currentLang}`; });
+    render();
   }
-  themeToggle.textContent = savedTheme === 'light' ? '🌙' : '☀️';
-  themeToggle.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    document.body.classList.toggle('light-mode', next === 'light');
-    localStorage.setItem('theme', next);
-    themeToggle.textContent = next === 'light' ? '🌙' : '☀️';
+  menu.querySelectorAll("button").forEach(button => button.addEventListener("click", async () => {
+    await i18n.setLanguage(button.dataset.lang);
+    openMenu(false);
+    $("langBtn").focus();
+    syncLanguage();
+  }));
+
+  $("start-btn").addEventListener("click", () => {
+    if (state.step === "run") pause();
+    else if (state.step === "pause") resume();
+    else begin(state.step === "done" && state.mode === "focus" ? "rest" : "focus");
   });
-}
+  $("stop-btn").addEventListener("click", () => { if (state.step === "done" && state.mode === "focus") begin("focus"); else { stop(); $("start-btn").focus(); } });
+  $("task").addEventListener("input", () => { state.task = $("task").value.trim(); save(); });
+  $("task").addEventListener("keydown", event => { if (event.key === "Enter" && !event.isComposing) $("start-btn").click(); });
+  $("presets").addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    set.work = Number(button.dataset.work);
+    set.rest = Number(button.dataset.rest);
+    fillSettings();
+    changed();
+  });
+  $("noise-btn").addEventListener("click", () => noise(!sea));
+  $("shareBtn").addEventListener("click", share);
+  for (const [key, [low, high]] of Object.entries(LIMITS)) $(key).addEventListener("change", () => {
+    set[key] = Math.min(high, Math.max(low, Math.round(Number($(key).value)) || set[key]));
+    $(key).value = set[key];
+    changed();
+  });
+  for (const key of FLAGS) $(key).addEventListener("change", async () => {
+    set[key] = $(key).checked;
+    if (key === "notify" && set.notify) {
+      const answer = "Notification" in window ? await Notification.requestPermission() : "denied";
+      set.notify = $(key).checked = answer === "granted";
+      $("blocked").hidden = answer === "granted";
+    }
+    if (key === "awake") { if (set.awake) holdScreen(); else releaseScreen(); }
+    changed();
+  });
+  document.querySelectorAll("[data-target-slug]").forEach(link => link.addEventListener("click", () => {
+    track("content_cta_click", { cta_surface: "pomodoro_related", destination: link.pathname });
+  }));
+  document.querySelectorAll("[data-resource-id]").forEach(link => link.addEventListener("click", () => track("curated_resource_click", { resource_id: link.dataset.resourceId })));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { tick(); holdScreen(); } });
+
+  i18n.init().then(() => {
+    fillSettings();
+    newTip();
+    $("task").value = state.task;
+    if (state.step === "run") { if (left() <= 0) finish(true); else ticker(true); }
+    syncLanguage();
+    holdScreen();
+  }).finally(() => $("app-loader").remove());
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();

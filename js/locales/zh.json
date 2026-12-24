@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "番茄工作法计时器",
-    "subtitle": "提升您的生产力"
-  },
-  "timer": {
-    "work": "工作时间",
-    "break": "休息时间",
-    "longBreak": "长休息",
-    "minutes": "分钟",
-    "seconds": "秒"
-  },
-  "buttons": {
-    "start": "开始",
-    "pause": "暂停",
-    "resume": "继续",
-    "reset": "重置",
-    "settings": "设置",
-    "stats": "统计",
-    "aiAnalysis": "专注洞察",
-    "focus": "专注模式",
-    "exit": "退出"
-  },
-  "settings": {
-    "title": "设置",
-    "workTime": "工作时间（分钟）",
-    "breakTime": "休息时间（分钟）",
-    "longBreakTime": "长休息时间（分钟）",
-    "cycleCount": "长休息前的周期数",
-    "notification": "启用通知",
-    "sound": "完成声音",
-    "save": "保存",
-    "cancel": "取消"
-  },
-  "days": {
-    "mon": "一",
-    "tue": "二",
-    "wed": "三",
-    "thu": "四",
-    "fri": "五",
-    "sat": "六",
-    "sun": "日"
-  },
-  "stats": {
-    "title": "统计",
-    "today": "今天",
-    "thisWeek": "本周",
-    "pomodoroCount": "完成的番茄",
-    "totalTime": "总专注时间",
-    "averagePerDay": "每日平均",
-    "goal": "今天的目标",
-    "completed": "已完成",
-    "remaining": "剩余",
-    "noData": "暂无数据",
-    "total": "总计",
-    "goalTip": "设置目标数量即可查看每日番茄周期目标。"
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "解锁高级功能",
-    "details": "查看详细分析",
-    "insights": "生产力洞察",
-    "focus": "专注力评分",
-    "consistency": "持续性",
-    "efficiency": "效率",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "工作时间结束！",
-    "breakComplete": "休息时间结束！",
-    "longBreakComplete": "长休息时间结束！"
-  },
-  "goals": {
-    "title": "今天的目标",
-    "setGoal": "设置目标",
-    "targetPomodoros": "目标番茄数",
-    "save": "保存",
-    "progress": "进度"
-  },
-  "messages": {
-    "cycleComplete": "您完成了一个周期！",
-    "longBreakTime": "是时候长休息了！",
-    "goalReached": "目标达成！祝贺您！",
-    "offline": "您处于离线状态"
-  },
-  "related": {
-    "title": "探索更多",
-    "todoList": "待办清单",
-    "routinePlanner": "日程规划",
-    "habitTracker": "习惯追踪",
-    "detoxTimer": "数字排毒",
-    "stressCheck": "压力检测",
-    "ddayCounter": "倒数日计算器",
-    "workStyle": "工作风格测试"
-  },
-  "about": {
-    "summaryTitle": "番茄工作法科学指南：超昼夜节律与FAQ",
-    "methodDesc": "番茄工作法由弗朗切斯科·齐里洛创立，是一种将工作切分为25分钟专注与5分钟短暂休息的高效时间管理法则。",
-    "boundary": "效率说明：本计时器旨在帮助建立平稳、可持续的专注节奏，请根据个人生理状态灵活调整。",
-    "benefitsHeading": "番茄专注三大核心法则",
-    "rule25": "25分钟单点专注:",
-    "desc25": "杜绝多任务切换与外部干扰，全力攻克单一目标。",
-    "rule5": "5分钟大脑重置:",
-    "desc5": "离开屏幕轻微活动，帮助前额叶多巴胺储备恢复。",
-    "rule4Cycles": "4轮后的大休息:",
-    "desc4Cycles": "每完成4个番茄钟，享受15-30分钟深度休息以防止认知耗竭。",
-    "faqTitle": "常见问题解答 (FAQ)",
-    "faq1Q": "Q: 为什么将25分钟作为标准时长？",
-    "faq1A": "A: 该时长能有效降低对困难任务的拖延阻抗，同时刚好在注意力分散临界点前完成一个专注周期。",
-    "faq2Q": "Q: 超昼夜节律与定时休息有何生理学关联？",
-    "faq2A": "A: 神经生理学家克莱特曼提出的基本休息-活动周期（BRAC）表明，定时微休息能避免神经元过度疲劳。",
-    "faq3Q": "Q: 可以自定义工作与休息时长吗？",
-    "faq3A": "A: 当然可以。您可以在设置面板自由调整个性化的专注时长与休息长短。",
-    "faq4Q": "Q: 我的打卡统计数据会被上传吗？",
-    "faq4A": "A: 绝不。所有专注记录均仅保存在您本地浏览器的储存空间中。",
-    "reviewDate": "内容审阅：2026年11月",
-    "reviewTeam": "DopaBrain 编辑"
-  },
-  "share": {
-    "saveCard": "保存专注卡片",
-    "savingCard": "正在生成...",
-    "savedCard": "专注卡片已保存！",
-    "shareX": "分享至 X",
-    "shareUrl": "复制链接",
-    "copiedUrl": "已复制分享链接！",
-    "tweetText": "正在用 DopaBrain 番茄钟建立规律的深度工作与休息节奏。",
-    "cardBadge": "DOPABRAIN 专注计时器",
-    "cardTitle": "番茄钟专注节律",
-    "cardSubtitle": "有节奏的专注冲刺与科学恢复",
-    "cardFocusRhythm": "结构化深度冲刺",
-    "cardSessionsLabel": "今日状态",
-    "cardGoalLabel": "工作模式",
-    "cardCta": "前往 dopabrain.com/pomodoro-timer 免费使用"
-  },
-  "curated": {
-    "title": "深度专注延伸阅读",
-    "subtitle": "减少干扰、建立高效时间块管理体系的经典书籍",
-    "badge": "精选图书",
-    "affiliateNote": "包含支持 DopaBrain 免费工具运营的推荐图书链接。",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "深度工作 (Deep Work)",
-        "author": "Cal Newport",
-        "note": "在充斥分心的环境中打造无间断高价值专注的系统法则。",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "番茄工作法 (The Pomodoro Technique)",
-        "author": "Francesco Cirillo",
-        "note": "番茄计时法创始人的原版时间块冲刺与复盘实践指南。",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "跳至正文"
-  },
-  "nextStep": {
-    "label": "推荐下一步",
-    "title": "压力水平自测与7天重置方案",
-    "desc": "从5个维度评估当前压力负荷，免费生成专属7天恢复计划。",
-    "cta": "开始压力测试 →"
-  },
-  "head": {
-    "title": "番茄工作法计时器 | DopaBrain",
-    "description": "提高生产力的计时器。 无需注册，在浏览器中免费使用。"
-  }
+ "meta": {
+  "title": "番茄工作法计时器 | DopaBrain",
+  "description": "选一件事，和乌龟一起专注的计时器。"
+ },
+ "app": {
+  "title": "番茄工作法计时器",
+  "lead": "选一件事，专心做到乌龟走过山坡为止。",
+  "task": "要做什么？不写也可以",
+  "start": "开始",
+  "pause": "暂停",
+  "resume": "继续",
+  "stop": "就到这里",
+  "paused": "已暂停",
+  "noise": "背景声音",
+  "saved": "记录只保存在这个浏览器里。关掉页面，计时也会继续。"
+ },
+ "run": {
+  "endFocus": "{time} 开始休息",
+  "endRest": "休息到 {time}",
+  "doneFocus": "专注了 {m} 分钟！",
+  "rest": "休息 {m} 分钟",
+  "skip": "不休息，继续",
+  "doneRest": "休息时间到了",
+  "nextFocus": "开始下一轮专注"
+ },
+ "log": {
+  "today": "今天做的事",
+  "total": "专注 {n} 次，共 {m} 分钟",
+  "focus": "专注",
+  "week": "最近 7 天的专注时间（分钟）"
+ },
+ "set": {
+  "title": "设置",
+  "preset": "专注与休息（分钟）",
+  "work": "工作时间（分钟）",
+  "rest": "休息时间（分钟）",
+  "long": "长休息时间（分钟）",
+  "rounds": "长休息前的周期数",
+  "notify": "启用通知",
+  "sound": "完成声音",
+  "auto": "自动开始下一段计时",
+  "awake": "专注时保持屏幕常亮",
+  "blocked": "浏览器设置里关闭了本站的通知。"
+ },
+ "tip": {
+  "title": "休息时试试这个",
+  "list": [
+   "看看窗外最远的地方。",
+   "站起来，把肩膀转十圈。",
+   "慢慢喝一杯水。",
+   "吸气数四下，呼气数六下。",
+   "在房间里走一圈。",
+   "把手搓热，轻轻盖在眼睛上。",
+   "收走桌上一件用不到的东西。",
+   "听一首喜欢的歌。"
+  ]
+ },
+ "faq": {
+  "q1": "一定要 25 分钟吗？",
+  "a1": "不一定。25 分钟是这个方法的创始人弗朗西斯科·西里洛选定的长度。如果 15 分钟或 50 分钟更舒服，就用那个。",
+  "q2": "番茄工作法怎么做？",
+  "a2": "选一件事，在铃响之前只做这件事。短暂休息后再开始。做完四轮，就休息久一点。"
+ },
+ "share": {
+  "button": "分享这个计时器",
+  "copied": "已复制！",
+  "error": "未能复制链接，请从浏览器地址栏复制。"
+ },
+ "next": {
+  "title": "休息时可以玩",
+  "noise": "白噪音播放器",
+  "noiseLine": "专注/睡眠背景音",
+  "tarot": "每日塔罗占卜",
+  "animal": "内心动物测试",
+  "detox": "数字排毒计时器"
+ },
+ "books": {
+  "title": "深度专注延伸阅读",
+  "note": "包含支持 DopaBrain 免费工具运营的推荐图书链接。",
+  "list": [
+   {
+    "title": "深度工作 (Deep Work)",
+    "author": "Cal Newport",
+    "line": "在充斥分心的环境中打造无间断高价值专注的系统法则。"
+   },
+   {
+    "title": "番茄工作法 (The Pomodoro Technique)",
+    "author": "Francesco Cirillo",
+    "line": "番茄计时法创始人的原版时间块冲刺与复盘实践指南。"
+   }
+  ]
+ },
+ "ui": {
+  "skip": "跳到内容",
+  "theme": "切换明暗",
+  "lang": "更改语言",
+  "home": "DopaBrain 首页"
+ }
 }

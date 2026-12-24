@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="description" data-i18n="head.description" content="Boost focus and productivity with the free Pomodoro Timer. Customizable work/break intervals, session tracking, and calming sounds. Try free!">
-    <meta name="dateModified" content="2026-11-15">
+  <meta name="description" content="Boost focus and productivity with the free Pomodoro Timer. Customizable work/break intervals, session tracking, and calming sounds. Try free!">
+    <meta name="dateModified" content="2026-12-25">
   <meta name="theme-color" content="#14233A">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -39,7 +39,7 @@
   <link rel="manifest" href="manifest.json">
 
   <!-- 스타일시트 -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261225">
 
   <!-- Schema.org -->
   <script type="application/ld+json">
@@ -111,7 +111,7 @@
     gtag('js', new Date());
     gtag('config', 'G-J8GSWM40TV');
   </script>
-  <title data-i18n="head.title">Pomodoro Timer - Free Focus &amp; Productivity Tool | DopaBrain</title>
+  <title>Pomodoro Timer - Free Focus &amp; Productivity Tool | DopaBrain</title>
     <!-- Schema.org - FAQPage -->
     <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
     <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net">
@@ -121,420 +121,116 @@
   <link rel="stylesheet" id="dopabrain-domains-css" href="/portal/css/domains.css?v=20261224">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Myeongjo:wght@800&family=Gowun+Dodum&display=swap" media="print" onload="this.media='all'">
 </head>
-<body>
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;" data-i18n="app.title">Pomodoro Timer</h1>
-  <a href="#main-content" class="skip-link" data-i18n="accessibility.skipToMain">Skip to main content</a>
-  <div class="app-loader" id="app-loader">
-      <div class="loader-spinner"></div>
-  </div>
-
-  <!-- 헤더 -->
-  <header>
-    <div class="header-content">
-      <div class="app-title" data-i18n="app.title">Pomodoro Timer</div>
-      <div class="app-subtitle" data-i18n="app.subtitle">Boost your productivity with focused work sessions</div>
-    </div>
-
-    <div class="header-controls">
-      <!-- Theme Toggle -->
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">☀️</button>
-      <!-- 언어 선택기 -->
-      <div class="language-selector">
-        <button id="lang-toggle" title="Select Language" aria-label="Select Language">🌐</button>
-        <div id="lang-menu" class="lang-menu hidden">
-          <button class="lang-option" data-lang="ko">🇰🇷 한국어</button>
-          <button class="lang-option" data-lang="en">🇺🇸 English</button>
-          <button class="lang-option" data-lang="ja">🇯🇵 日本語</button>
-          <button class="lang-option" data-lang="zh">🇨🇳 中文</button>
-          <button class="lang-option" data-lang="es">🇪🇸 Español</button>
-          <button class="lang-option" data-lang="pt">🇧🇷 Português</button>
-          <button class="lang-option" data-lang="id">🇮🇩 Bahasa Indonesia</button>
-          <button class="lang-option" data-lang="tr">🇹🇷 Türkçe</button>
-          <button class="lang-option" data-lang="de">🇩🇪 Deutsch</button>
-          <button class="lang-option" data-lang="fr">🇫🇷 Français</button>
-          <button class="lang-option" data-lang="hi">🇮🇳 हिन्दी</button>
-          <button class="lang-option" data-lang="ru">🇷🇺 Русский</button>
-        </div>
+<body data-pomodoro-contract="2026-12-25">
+  <a class="skip-link" href="#main-content" data-i18n="ui.skip">Skip to content</a>
+  <div id="app-loader" aria-hidden="true"></div>
+  <header class="pm-bar">
+    <a class="pm-brand" href="/portal/">DopaBrain</a>
+    <button id="themeToggle" class="pm-round" type="button" data-i18n-aria-label="ui.theme" aria-label="Switch light or dark">🌙</button>
+    <div class="pm-lang">
+      <button id="langBtn" class="pm-round" type="button" data-i18n-aria-label="ui.lang" aria-label="Change language" aria-expanded="false" aria-controls="langMenu">🌐</button>
+      <div id="langMenu" class="pm-menu" hidden>
+        <button type="button" data-lang="ko">한국어</button>
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="hi">हिन्दी</button>
+        <button type="button" data-lang="ru">Русский</button>
+        <button type="button" data-lang="ja">日本語</button>
+        <button type="button" data-lang="es">Español</button>
+        <button type="button" data-lang="pt">Português</button>
+        <button type="button" data-lang="id">Indonesia</button>
+        <button type="button" data-lang="tr">Türkçe</button>
+        <button type="button" data-lang="de">Deutsch</button>
+        <button type="button" data-lang="fr">Français</button>
       </div>
-
-      <!-- 컨트롤 버튼 -->
-      <button id="focus-btn" class="btn btn-icon" title="Focus Mode" aria-label="Toggle Focus Mode">🎯</button>
-      <button id="stats-btn" class="btn btn-icon" title="Statistics" aria-label="View Statistics">📊</button>
-      <button id="settings-btn" class="btn btn-icon" title="Settings" aria-label="Open Settings">⚙️</button>
     </div>
   </header>
 
-  <!-- 메인 콘텐츠 -->
-  <main id="main-content">
-    <div class="timer-container">
-      <div class="dx-stage" aria-hidden="true"><img class="dx-char" src="/portal/img/domains/rest/pomodoro-timer.svg" alt="" width="240" height="180"></div><!-- 타이머 정보 -->
-      <div class="timer-info">
-        <div class="timer-label" id="timer-label" data-i18n="timer.work">Work Time</div>
-      </div>
-
-      <!-- 원형 타이머 -->
-      <div class="timer-display">
-        <div class="timer-circle">
-          <div class="timer-content">
-            <div class="timer-time" id="timer-time">25:00</div>
-            <div class="timer-period" id="timer-period" data-i18n="timer.minutes">min</div>
-          </div>
+  <main id="main-content" class="pm-main" tabindex="-1">
+    <div class="pm-head"><h1 data-i18n="app.title">Pomodoro Timer</h1><p id="lead" data-i18n="app.lead">Pick one thing and work on it until the turtle has crossed the hill.</p></div>
+    <section id="clock" class="pm-clock" data-mode="focus">
+      <svg class="pm-hill" viewBox="0 0 640 236" aria-hidden="true">
+        <path class="pm-land" d="M0 236V214Q320 34 640 214V236Z"/>
+        <path id="road" class="pm-road" pathLength="1" d="M46 192Q320 50 594 192"/>
+        <path id="trail" class="pm-trail" pathLength="1" d="M46 192Q320 50 594 192"/>
+        <g class="pm-flag"><path d="M600 194V138"/><path d="M600 138l-30 11 30 11z"/></g>
+        <image id="turtle" href="/portal/img/domains/rest/pomodoro-timer.svg" width="124" height="93"/>
+      </svg>
+      <div id="timer-time" class="pm-time" role="timer">25:00</div>
+      <h2 id="doneTitle" class="pm-done" hidden></h2>
+      <p id="until" class="pm-until"></p>
+      <div id="rounds" class="pm-rounds" aria-hidden="true"></div>
+      <p id="live" class="pm-hidden" role="status"></p>
+      <div id="ready">
+        <input id="task" class="pm-task" type="text" maxlength="60" autocomplete="off" data-i18n-placeholder="app.task" placeholder="What will you work on? You can skip this" data-i18n-aria-label="app.task" aria-label="What will you work on? You can skip this">
+        <div id="presets" class="pm-presets" role="group" data-i18n-aria-label="set.preset" aria-label="Focus and break (minutes)">
+          <button type="button" data-work="15" data-rest="3">15 + 3</button>
+          <button type="button" data-work="25" data-rest="5">25 + 5</button>
+          <button type="button" data-work="50" data-rest="10">50 + 10</button>
         </div>
       </div>
-
-      <!-- 타이머 통계 -->
-      <div class="timer-stats">
-        <div class="stat-item">
-          <div class="stat-value" id="cycle-display">1</div>
-          <div class="stat-label" data-i18n="stats.pomodoroCount">Completed Pomodoros</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="completed-display">0</div>
-          <div class="stat-label" data-i18n="stats.completed">Completed</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value" id="goal-display">0/8</div>
-          <div class="stat-label" data-i18n="stats.goal">Today's Goal</div>
-        </div>
+      <p id="doing" class="pm-doing" hidden></p>
+      <div class="pm-actions">
+        <button id="start-btn" class="pm-btn" type="button" data-i18n="app.start">Start</button>
+        <button id="stop-btn" class="pm-btn soft" type="button" hidden data-i18n="app.stop">Stop here</button>
       </div>
-
-      <!-- 컨트롤 버튼 -->
-      <div class="controls">
-        <button id="start-btn" class="btn btn-primary" data-i18n="buttons.start">Start</button>
-        <button id="pause-btn" class="btn btn-secondary" data-i18n="buttons.pause" style="display: none;">Pause</button>
-        <button id="reset-btn" class="btn btn-secondary" data-i18n="buttons.reset">Reset</button>
-      </div>
-
-      <!-- 공유 & 스토리 카드 -->
-      <div class="pomo-share-bar" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;">
-        <button type="button" id="saveCardBtn" class="btn btn-secondary pomo-action-btn" data-i18n="share.saveCard">Save Focus Card</button>
-        <button type="button" id="shareTwitterBtn" class="btn btn-secondary pomo-action-btn" data-i18n="share.shareX">Share on X</button>
-        <button type="button" id="shareUrlBtn" class="btn btn-secondary pomo-action-btn" data-i18n="share.shareUrl">Copy Link</button>
-      </div>
-    </div>
-
-            <section class="next-step-card" id="nextStepCard" aria-label="Stress Level Check & 7-Day Plan">
-            <p class="next-step-label" data-i18n="nextStep.label">Recommended Next Step</p>
-            <div class="next-step-main">
-                <span class="next-step-emoji" aria-hidden="true">⚡</span>
-                <div class="next-step-content">
-                    <h4 class="next-step-title" data-i18n="nextStep.title">Stress Level Check &amp; 7-Day Plan</h4>
-                    <p class="next-step-desc" data-i18n="nextStep.desc">Check your current stress balance across 5 areas and build a private 7-day reset plan.</p>
-                </div>
-            </div>
-            <a href="/stress-check/?lang=en&amp;start=1&amp;source=pomodoro_timer_result" class="next-step-cta" id="nextStepCta" data-i18n="nextStep.cta">Take Stress Check →</a>
-        </section>
-
-<section id="curated-resources-card" class="curated-resources-card" aria-label="Deep Focus Reading" style="max-width:420px;width:100%;margin:20px auto 0;padding:16px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;box-sizing:border-box;"></section>
-    <canvas id="shareCanvas" width="1080" height="1920" style="display:none;"></canvas>
-  
-<div style="max-width:760px;margin:24px auto;padding:0 16px;box-sizing:border-box;">
-<section class="curated-resources-card" data-bm-curated="1" data-bm-topic="deep_focus" aria-label="Curated Evidence-Based Books"><div class="curated-header"><span class="curated-badge">RECOMMENDED READING</span><h3 class="curated-title">Curated Evidence-Based Books</h3></div><div class="curated-grid">
-<a href="https://www.amazon.com/dp/1455586692?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored" class="curated-item" data-resource-id="1455586692"><span class="curated-icon" aria-hidden="true">🎯</span><div class="curated-info"><strong>Deep Work</strong><span>Cal Newport • Systems for focused execution without digital distraction.</span></div><span class="curated-ext-pill">View on Amazon ↗</span></a>
-<a href="https://www.amazon.com/dp/152474672X?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored" class="curated-item" data-resource-id="152474672X"><span class="curated-icon" aria-hidden="true">⚡</span><div class="curated-info"><strong>Dopamine Nation</strong><span>Anna Lembke, M.D. • Reclaiming attention span and sustainable motivation.</span></div><span class="curated-ext-pill">View on Amazon ↗</span></a>
-</div><p class="curated-disclosure">Editorial note: Hand-picked resources relevant to this topic. Amazon links use affiliate tag dopabrain-20 and support free tools at no extra cost.</p></section>
-</div>
-</main>
-
-  <!-- 설정 모달 -->
-  <div id="settings-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title" data-i18n="settings.title">Settings</h2>
-        <button class="modal-close" aria-label="Close">×</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="work-time-input" data-i18n="settings.workTime">Work Time (minutes)</label>
-        <input type="number" id="work-time-input" class="form-input" min="1" max="120" value="25">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="break-time-input" data-i18n="settings.breakTime">Break Time (minutes)</label>
-        <input type="number" id="break-time-input" class="form-input" min="1" max="60" value="5">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="long-break-input" data-i18n="settings.longBreakTime">Long Break Time (minutes)</label>
-        <input type="number" id="long-break-input" class="form-input" min="1" max="120" value="15">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="cycle-count-input" data-i18n="settings.cycleCount">Cycles before Long Break</label>
-        <input type="number" id="cycle-count-input" class="form-input" min="2" max="10" value="4">
-      </div>
-
-      <div class="form-group">
-        <label class="checkbox-wrapper">
-          <input type="checkbox" id="notification-check" class="checkbox-input" checked>
-          <span class="checkbox-label" data-i18n="settings.notification">Enable Notifications</span>
-        </label>
-      </div>
-
-      <div class="form-group">
-        <label class="checkbox-wrapper">
-          <input type="checkbox" id="sound-check" class="checkbox-input" checked>
-          <span class="checkbox-label" data-i18n="settings.sound">Completion Sound</span>
-        </label>
-      </div>
-
-      <div style="display: flex; gap: 12px;">
-        <button id="settings-save" class="btn btn-primary" style="flex: 1;" data-i18n="settings.save">Save</button>
-        <button class="btn btn-secondary modal-close" style="flex: 1;" data-i18n="settings.cancel">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 통계 모달 -->
-  <div id="stats-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title" data-i18n="stats.title">Statistics</h2>
-        <button class="modal-close" aria-label="Close">×</button>
-      </div>
-
-      <!-- 오늘 통계 -->
-      <div class="stats-section">
-        <h3 class="stats-title" data-i18n="stats.today">Today</h3>
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-card-value" id="today-pomodoro">0</div>
-            <div class="stat-card-label" data-i18n="stats.pomodoroCount">Completed Pomodoros</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-value" id="today-time">0h</div>
-            <div class="stat-card-label" data-i18n="stats.totalTime">Total Focus Time</div>
-          </div>
-        </div>
-
-        <!-- 목표 설정 -->
-        <div class="goal-section">
-          <div class="goal-header">
-            <span class="goal-title" data-i18n="goals.title">Today's Goal</span>
-            <button class="btn btn-icon" id="goal-edit-btn" style="width: auto; padding: 0 12px; font-size: 12px;">✎</button>
-          </div>
-          <div class="goal-progress">
-            <div class="goal-progress-bar" id="goal-progress-bar" style="width: 0%;"></div>
-          </div>
-          <div class="goal-text" id="goal-text">0 / 8</div>
-        </div>
-
-        <!-- 세션 인사이트 -->
-        <div class="premium-section">
-          <div class="premium-badge" data-i18n="premium.analysis">Session Insights</div>
-          <div class="premium-title" data-i18n="premium.insights">Productivity Insights</div>
-          <div class="premium-description" data-i18n="premium.recommendation">Real-time focus and pacing metrics calculated from your completed sessions.</div>
-          
-
-          <div class="analysis-results active" id="analysis-results">
-            <div class="analysis-item">
-              <div class="analysis-label" data-i18n="premium.focus">Focus Score</div>
-              <div class="analysis-score" id="focus-score">85</div>
-              <div class="analysis-bar">
-                <div class="analysis-bar-fill" style="width: 85%;"></div>
-              </div>
-            </div>
-            <div class="analysis-item">
-              <div class="analysis-label" data-i18n="premium.consistency">Consistency</div>
-              <div class="analysis-score" id="consistency-score">72</div>
-              <div class="analysis-bar">
-                <div class="analysis-bar-fill" style="width: 72%;"></div>
-              </div>
-            </div>
-            <div class="analysis-item">
-              <div class="analysis-label" data-i18n="premium.efficiency">Efficiency</div>
-              <div class="analysis-score" id="efficiency-score">88</div>
-              <div class="analysis-bar">
-                <div class="analysis-bar-fill" style="width: 88%;"></div>
-              </div>
-            </div>
-            <div class="analysis-item">
-              <div class="analysis-label" data-i18n="stats.total">Total</div>
-              <div class="analysis-score" id="overall-score">82</div>
-              <div class="analysis-bar">
-                <div class="analysis-bar-fill" style="width: 82%;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 주간 통계 -->
-      <div class="stats-section">
-        <h3 class="stats-title" data-i18n="stats.thisWeek">This Week</h3>
-        <div class="chart-container">
-          <div class="chart-title" data-i18n="stats.pomodoroCount">Completed Pomodoros</div>
-          <div class="chart-bars">
-            <div class="chart-bar" data-value="0"></div>
-            <div class="chart-bar" data-value="0"></div>
-            <div class="chart-bar" data-value="0"></div>
-            <div class="chart-bar" data-value="0"></div>
-            <div class="chart-bar" data-value="0"></div>
-            <div class="chart-bar" data-value="0"></div>
-            <div class="chart-bar" data-value="0"></div>
-          </div>
-          <div class="chart-labels">
-            <span data-i18n="days.mon">Mon</span>
-            <span data-i18n="days.tue">Tue</span>
-            <span data-i18n="days.wed">Wed</span>
-            <span data-i18n="days.thu">Thu</span>
-            <span data-i18n="days.fri">Fri</span>
-            <span data-i18n="days.sat">Sat</span>
-            <span data-i18n="days.sun">Sun</span>
-          </div>
-        </div>
-      </div>
-
-      <button class="btn btn-secondary modal-close" style="width: 100%;" data-i18n="buttons.exit">Exit</button>
-    </div>
-  </div>
-
-  <!-- 목표 설정 모달 -->
-  <div id="goal-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title" data-i18n="goals.title">Today's Goal</h2>
-        <button class="modal-close" aria-label="Close">×</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="goal-input" data-i18n="goals.targetPomodoros">Target Pomodoros</label>
-        <input type="number" id="goal-input" class="form-input" min="1" max="50" value="8">
-      </div>
-
-      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.5;" data-i18n="stats.goalTip">Set a goal count to track your daily pomodoro cycle target.</p>
-
-      <div style="display: flex; gap: 12px;">
-        <button id="goal-save" class="btn btn-primary" style="flex: 1;" data-i18n="goals.save">Save</button>
-        <button class="btn btn-secondary modal-close" style="flex: 1;" data-i18n="buttons.exit">Exit</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- AdSense 광고 -->
-  <script src="/portal/js/ad-loader.js"></script>
-
-  <!-- 스크립트 -->
-  <script src="js/i18n.js"></script>
-  <script src="js/app.js"></script>
-
-  <!-- 추가 이벤트 리스너 -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 목표 편집 버튼
-      document.getElementById('goal-edit-btn')?.addEventListener('click', () => {
-        document.getElementById('goal-modal').classList.add('active');
-      });
-
-      // Analysis results are available immediately
-
-      // 모달 외부 클릭 시 닫기
-      document.querySelectorAll('.modal').forEach(modal => {
-        modal.addEventListener('click', (e) => {
-          if (e.target === modal) {
-            modal.classList.remove('active');
-          }
-        });
-      });
-
-      // 모바일 뒤로가기 버튼 처리
-      window.addEventListener('popstate', () => {
-        document.querySelectorAll('.modal.active').forEach(modal => {
-          modal.classList.remove('active');
-        });
-      });
-    });
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(() => {});
-      });
-    }
-  </script>
-    
-    <!-- Scientific Productivity Guide & FAQ Section -->
-    <section class="about-section" style="max-width:420px;margin:24px auto 16px;padding:0 12px;box-sizing:border-box;">
-      <details class="about-test faq-accordion" open style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;overflow:hidden;text-align:left;">
-        <summary data-i18n="about.summaryTitle" style="min-height:48px;padding:14px 18px;color:#00b894;cursor:pointer;font-size:15px;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;touch-action:manipulation;">About the Pomodoro Technique: Science, Ultradian Cycles &amp; FAQ</summary>
-        <div class="about-content faq-content" style="padding:0 18px 20px;box-sizing:border-box;">
-          <p data-i18n="about.methodDesc" style="font-size:13px;line-height:1.7;color:#cbd5e1;margin:0 0 12px;">The Pomodoro Technique is an evidence-backed time-management method created by Francesco Cirillo. It organizes focused effort into structured 25-minute work sprints separated by 5-minute cognitive rest intervals.</p>
-          <p class="about-note" data-i18n="about.boundary" style="font-size:12px;font-style:italic;color:#94a3b8;border-left:3px solid #00b894;padding-left:10px;margin:12px 0 16px;line-height:1.6;">Productivity Note: This timer is an educational tool designed to support cognitive pacing and sustainable focus. Adapt session intervals to fit your personal workflow and energy levels.</p>
-
-          <h3 class="about-heading" data-i18n="about.benefitsHeading" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #00b894;padding-left:8px;">Core Principles of Structured Focus</h3>
-          <ul class="about-list" style="list-style:none;padding:0;margin:0 0 16px;">
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule25">25-Minute Work Sprint:</strong> <span data-i18n="about.desc25">Singular focus on a single task without multitasking or notification interruptions.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule5">5-Minute Brain Rest:</strong> <span data-i18n="about.desc5">Step away from screens, stretch, and allow dopamine reserves in the prefrontal cortex to replenish.</span></li>
-            <li style="padding:6px 0;font-size:13px;line-height:1.6;color:#cbd5e1;border-bottom:1px solid rgba(255,255,255,0.05);"><strong data-i18n="about.rule4Cycles">4 Cycles &amp; Long Break:</strong> <span data-i18n="about.desc4Cycles">After 4 consecutive pomodoros, take a 15–30 minute break to reset executive attention.</span></li>
-          </ul>
-
-          <h3 class="about-heading faq-heading" data-i18n="about.faqTitle" style="font-size:15px;color:#fff;margin:18px 0 10px;font-weight:700;border-left:3px solid #00b894;padding-left:8px;">Frequently Asked Questions</h3>
-          <div class="faq-section" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
-            <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq1Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Why is 25 minutes the standard Pomodoro length?</strong>
-              <p class="about-faq-a" data-i18n="about.faq1A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: 25 minutes is brief enough to resist procrastination and distractions while providing enough sustained time to reach a state of productive flow.</p>
-            </div>
-            <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq2Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: How do ultradian rhythms relate to periodic breaks?</strong>
-              <p class="about-faq-a" data-i18n="about.faq2A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Nathaniel Kleitman's Basic Rest-Activity Cycle (BRAC) shows human energy naturally fluctuates. Scheduled micro-breaks align with these neurological peaks and valleys.</p>
-            </div>
-            <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq3Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Can I adjust interval times in settings?</strong>
-              <p class="about-faq-a" data-i18n="about.faq3A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Yes. Use the Settings icon to configure custom work durations, short break times, and long break intervals according to your study or work demands.</p>
-            </div>
-            <div class="faq-item about-faq-item" style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;">
-              <strong class="about-faq-q" data-i18n="about.faq4Q" style="display:block;font-size:13px;font-weight:600;color:#fff;margin-bottom:6px;">Q: Is my productivity data saved privately?</strong>
-              <p class="about-faq-a" data-i18n="about.faq4A" style="font-size:12px !important;line-height:1.6 !important;color:#94a3b8 !important;margin:0 !important;">A: Always. All session counts, daily streaks, and custom settings remain 100% on your device in local storage. No tracking data is sent to external servers.</p>
-            </div>
-          </div>
-
-          <div class="about-review-meta" style="font-size:11px;color:#64748b;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
-            <span data-i18n="about.reviewDate">Editorial Review: November 2026</span> • <span data-i18n="about.reviewTeam">DopaBrain editorial</span>
-          </div>
-        </div>
-      </details>
+      <button id="noise-btn" class="pm-noise" type="button" aria-pressed="false"><span aria-hidden="true">♪</span> <span data-i18n="app.noise">Background sound</span></button>
     </section>
 
-    <div style="max-width:420px;margin:20px auto;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
-      <h3 data-i18n="related.title" style="font-size:16px;color:#a0a0b8;margin-bottom:12px;text-align:center;">More to Explore</h3>
-      <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;">
-        <a href="/stress-check/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">💆</span><span data-i18n="related.stressCheck" style="font-size:12px;font-weight:600;color:#a0a0b8;text-align:center;word-break:break-word;">Stress Check</span></a>
-        <a href="/detox-timer/" class="related-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;gap:6px;padding:14px 8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;text-decoration:none;color:#fff;"><span style="font-size:28px;">🧘</span><span data-i18n="related.detoxTimer" style="font-size:12px;font-weight:600;color:#a0a0b8;text-align:center;word-break:break-word;">Detox Timer</span></a>
-      </div>
-    </div>
-  <script src="/portal/js/cross-promo.js" defer></script>
+    <section id="tip" class="pm-card pm-tip" hidden><h2 data-i18n="tip.title">Try this on your break</h2><p id="tipText"></p></section>
 
-    <script>
-      (function () {
-        var cta = document.getElementById('nextStepCta');
-        if (!cta) return;
-        function syncHref() {
-          var lang = (window.i18n && (window.i18n.currentLang || (typeof window.i18n.getCurrentLanguage === 'function' && window.i18n.getCurrentLanguage())))
-            || new URLSearchParams(window.location.search).get('lang')
-            || document.documentElement.lang
-            || 'en';
-          try {
-            var u = new URL(cta.getAttribute('href'), window.location.origin);
-            u.searchParams.set('lang', lang);
-            u.searchParams.set('source', 'pomodoro_timer_result');
-            cta.setAttribute('href', u.pathname + u.search);
-          } catch (e) {}
-        }
-        syncHref();
-        cta.addEventListener('click', function () {
-          syncHref();
-          if (typeof gtag === 'function') {
-            gtag('event', 'content_cta_click', {
-              cta_surface: 'next_step_hero',
-              destination: cta.getAttribute('href'),
-              source: 'pomodoro_timer_result'
-            });
-          }
-        });
-      })();
-    </script>
-    <script src="/portal/js/blog-monetization.js" defer></script>
-    <script src="/portal/js/viral-challenge-bar.js" defer></script>
-<script src="/portal/js/app-head.js" defer></script>
+    <nav id="after" class="pm-next" aria-labelledby="next-title" hidden>
+      <h2 id="next-title" data-i18n="next.title">For your break</h2>
+      <a class="pm-first" href="/white-noise/" data-target-slug="white_noise"><img src="/portal/img/domains/rest/white-noise.svg" alt="" width="240" height="180" loading="lazy"><span><strong data-i18n="next.noise">White Noise Player</strong><span data-i18n="next.noiseLine">Focus &amp; sleep sounds</span></span></a>
+      <div class="pm-grid">
+        <a href="/daily-tarot/" data-target-slug="daily_tarot"><img src="/portal/img/domains/fortune/daily-tarot.svg" alt="" width="240" height="180" loading="lazy"><strong data-i18n="next.tarot">Daily Tarot Reading</strong></a>
+        <a href="/animal-personality/" data-target-slug="animal_personality"><img src="/portal/img/domains/persona/animal-personality.svg" alt="" width="240" height="180" loading="lazy"><strong data-i18n="next.animal">Animal Personality Test</strong></a>
+        <a href="/detox-timer/" data-target-slug="detox_timer"><img src="/portal/img/domains/rest/detox-timer.svg" alt="" width="240" height="180" loading="lazy"><strong data-i18n="next.detox">Digital Detox Timer</strong></a>
+      </div>
+    </nav>
+
+    <section id="log" class="pm-card" hidden>
+      <h2 data-i18n="log.today">What you did today</h2>
+      <p id="total" class="pm-total"></p>
+      <ul id="today" class="pm-list"></ul>
+      <h3 id="week-title" data-i18n="log.week">Minutes of focus over the last 7 days</h3>
+      <div id="week" class="pm-week" role="list" aria-labelledby="week-title"></div>
+      <p class="pm-small" data-i18n="app.saved">Your log stays in this browser. The timer keeps counting even if you close the page.</p>
+      <button id="shareBtn" class="pm-btn soft wide" type="button" data-i18n="share.button">Share this timer</button>
+      <p id="share-status" role="status"></p>
+    </section>
+
+    <details id="settings" class="pm-card pm-set">
+      <summary data-i18n="set.title">Settings</summary>
+      <div class="pm-nums">
+        <label class="pm-num"><span data-i18n="set.work">Work Time (minutes)</span><input type="number" id="work" inputmode="numeric" min="1" max="180"></label>
+        <label class="pm-num"><span data-i18n="set.rest">Break Time (minutes)</span><input type="number" id="rest" inputmode="numeric" min="1" max="60"></label>
+        <label class="pm-num"><span data-i18n="set.long">Long Break Time (minutes)</span><input type="number" id="long" inputmode="numeric" min="1" max="90"></label>
+        <label class="pm-num"><span data-i18n="set.rounds">Cycles before Long Break</span><input type="number" id="cycle" inputmode="numeric" min="2" max="10"></label>
+      </div>
+      <label class="pm-check"><input type="checkbox" id="sound"><span data-i18n="set.sound">Completion Sound</span></label>
+      <label class="pm-check"><input type="checkbox" id="auto"><span data-i18n="set.auto">Start the next timer by itself</span></label>
+      <label class="pm-check"><input type="checkbox" id="awake"><span data-i18n="set.awake">Keep the screen on while focusing</span></label>
+      <label class="pm-check"><input type="checkbox" id="notify"><span data-i18n="set.notify">Enable Notifications</span></label>
+      <p id="blocked" class="pm-small" hidden data-i18n="set.blocked">Notifications for this site are turned off in your browser settings.</p>
+    </details>
+
+    <section class="pm-about" aria-labelledby="help-title">
+      <h2 id="help-title" data-i18n="faq.q2">How does the Pomodoro method work?</h2>
+      <p data-i18n="faq.a2">Choose one task and do only that until the timer rings. Take a short break and start again. After four rounds, take a longer break.</p>
+      <h3 data-i18n="faq.q1">Does it have to be 25 minutes?</h3>
+      <p data-i18n="faq.a1">No. 25 minutes is the length Francesco Cirillo chose when he created the method. If 15 or 50 feels better, use that.</p>
+    </section>
+    <section class="pm-books" aria-labelledby="books-title">
+      <h2 id="books-title" data-i18n="books.title">Deep Focus Reading</h2>
+      <a href="https://www.amazon.com/dp/1455586692?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored" data-resource-id="1455586692"><strong data-i18n="books.list.0.title">Deep Work: Rules for Focused Success</strong><span data-i18n="books.list.0.author">Cal Newport</span><span data-i18n="books.list.0.line">Practical systems for unbroken cognitive concentration without fragmentation.</span></a>
+      <a href="https://www.amazon.com/dp/1524760706?tag=dopabrain-20" target="_blank" rel="noopener noreferrer nofollow sponsored" data-resource-id="1524760706"><strong data-i18n="books.list.1.title">The Pomodoro Technique</strong><span data-i18n="books.list.1.author">Francesco Cirillo</span><span data-i18n="books.list.1.line">The original sprint-and-recovery manual behind classic time-boxed focus.</span></a>
+      <p class="pm-small" data-i18n="books.note">Contains book referral links supporting DopaBrain free tools.</p>
+    </section>
+  </main>
+  <footer class="pm-foot"><a href="/portal/" data-i18n="ui.home">DopaBrain Home</a></footer>
+  <script src="js/i18n.js?v=20261225"></script>
+  <script src="js/app.js?v=20261225"></script>
+  <script src="/portal/js/ad-loader.js"></script>
 </body>
 </html>

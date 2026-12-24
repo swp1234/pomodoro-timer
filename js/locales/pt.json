@@ -1,170 +1,100 @@
 {
-  "app": {
-    "title": "Cronômetro Pomodoro",
-    "subtitle": "Aumente sua produtividade com sessões de trabalho focadas"
-  },
-  "timer": {
-    "work": "Tempo de trabalho",
-    "break": "Tempo de pausa",
-    "longBreak": "Pausa longa",
-    "minutes": "min",
-    "seconds": "seg"
-  },
-  "buttons": {
-    "start": "Iniciar",
-    "pause": "Pausar",
-    "resume": "Retomar",
-    "reset": "Reiniciar",
-    "settings": "Configurações",
-    "stats": "Estatísticas",
-    "aiAnalysis": "Análise de sessão",
-    "focus": "Modo foco",
-    "exit": "Sair"
-  },
-  "settings": {
-    "title": "Configurações",
-    "workTime": "Tempo de trabalho (minutos)",
-    "breakTime": "Tempo de pausa (minutos)",
-    "longBreakTime": "Tempo de pausa longa (minutos)",
-    "cycleCount": "Ciclos antes da pausa longa",
-    "notification": "Ativar notificações",
-    "sound": "Som de conclusão",
-    "save": "Salvar",
-    "cancel": "Cancelar"
-  },
-  "days": {
-    "mon": "Seg",
-    "tue": "Ter",
-    "wed": "Qua",
-    "thu": "Qui",
-    "fri": "Sex",
-    "sat": "Sáb",
-    "sun": "Dom"
-  },
-  "stats": {
-    "title": "Estatísticas",
-    "today": "Hoje",
-    "thisWeek": "Esta semana",
-    "pomodoroCount": "Pomodoros concluídos",
-    "totalTime": "Tempo total de foco",
-    "averagePerDay": "Média diária",
-    "goal": "Meta de hoje",
-    "completed": "Concluído",
-    "remaining": "Restante",
-    "noData": "Nenhum dado disponível",
-    "total": "Total",
-    "goalTip": "Defina uma meta para acompanhar seu ciclo diário de pomodoros."
-  },
-  "premium": {
-    "analysis": "Session Insights",
-    "unlock": "Desbloquear premium",
-    "details": "Ver análise detalhada",
-    "insights": "Insights de produtividade",
-    "focus": "Pontuação de foco",
-    "consistency": "Consistência",
-    "efficiency": "Eficiência",
-    "recommendation": "Real-time focus and pacing metrics calculated from your completed sessions."
-  },
-  "notifications": {
-    "workComplete": "Tempo de trabalho encerrado!",
-    "breakComplete": "Tempo de pausa encerrado!",
-    "longBreakComplete": "Pausa longa encerrada!"
-  },
-  "goals": {
-    "title": "Meta de hoje",
-    "setGoal": "Definir meta",
-    "targetPomodoros": "Alvo de Pomodoros",
-    "save": "Salvar",
-    "progress": "Progresso"
-  },
-  "messages": {
-    "cycleComplete": "Você completou um ciclo!",
-    "longBreakTime": "É hora de uma pausa longa!",
-    "goalReached": "Meta alcançada! Parabéns!",
-    "offline": "Você está offline"
-  },
-  "related": {
-    "title": "Explore mais",
-    "todoList": "Lista de tarefas",
-    "routinePlanner": "Planejador de rotina",
-    "habitTracker": "Rastreador de hábitos",
-    "detoxTimer": "Timer de desintoxicação",
-    "stressCheck": "Teste de Estresse",
-    "ddayCounter": "Contador D-Day",
-    "workStyle": "Estilo de Trabalho"
-  },
-  "about": {
-    "summaryTitle": "Guia de Produtividade Pomodoro: Ritmos Ultradianos & FAQ",
-    "methodDesc": "A Técnica Pomodoro de Francesco Cirillo organiza o foco em ciclos de 25 minutos de trabalho dedicados e 5 minutos de descanso.",
-    "boundary": "Nota de Produtividade: Este timer visa incentivar um ritmo de trabalho sustentável. Ajuste os ciclos conforme sua necessidade.",
-    "benefitsHeading": "Pilares do Foco Estruturado",
-    "rule25": "Sprint de 25 Minutos:",
-    "desc25": "Foco exclusivo em uma única prioridade sem interrupções.",
-    "rule5": "Pausa Cerebral de 5 Minutos:",
-    "desc5": "Distanciamento de telas para reposição de energia no córtex pré-frontal.",
-    "rule4Cycles": "Pausa Longa a Cada 4 Ciclos:",
-    "desc4Cycles": "Descanso profundo de 15 a 30 minutos para evitar a sobrecarga mental.",
-    "faqTitle": "Perguntas Frequentes (FAQ)",
-    "faq1Q": "Q: Por que 25 minutos é a duração padrão?",
-    "faq1A": "A: É o tempo perfeito para driblar a procrastinação mantendo o fluxo mental sem esgotamento.",
-    "faq2Q": "Q: Como as pausas se alinham aos ritmos biológicos?",
-    "faq2A": "A: Respeitam o ciclo ultradiano do cérebro, prevenindo a fadiga de decisão e desatenção.",
-    "faq3Q": "Q: Posso alterar o tempo de foco?",
-    "faq3A": "A: Sim, você pode configurar durações personalizadas na tela de Configurações.",
-    "faq4Q": "Q: Meus dados de produtividade são enviados a servidores?",
-    "faq4A": "A: Nunca. Todo o histórico fica armazenado exclusivamente no seu navegador.",
-    "reviewDate": "Revisão Editorial: Novembro 2026",
-    "reviewTeam": "Redação do DopaBrain"
-  },
-  "share": {
-    "saveCard": "Salvar Cartão",
-    "savingCard": "Gerando...",
-    "savedCard": "Cartão salvo!",
-    "shareX": "Compartilhar no X",
-    "shareUrl": "Copiar Link",
-    "copiedUrl": "Link copiado!",
-    "tweetText": "Estruturando sprints de foco profundo e pausas no DopaBrain Pomodoro Timer.",
-    "cardBadge": "DOPABRAIN POMODORO",
-    "cardTitle": "Ritmo de Foco Pomodoro",
-    "cardSubtitle": "Sprints intencionais e descanso cognitivo",
-    "cardFocusRhythm": "Sprint de Foco Estruturado",
-    "cardSessionsLabel": "STATUS DE HOJE",
-    "cardGoalLabel": "MODO DE FLUXO",
-    "cardCta": "Use grátis em dopabrain.com/pomodoro-timer"
-  },
-  "curated": {
-    "title": "Leituras sobre Foco Profundo",
-    "subtitle": "Livros práticos sobre concentração sem distrações e gestão por blocos",
-    "badge": "Livro",
-    "affiliateNote": "Contém links de indicação que apoiam as ferramentas gratuitas da DopaBrain.",
-    "books": [
-      {
-        "id": "deep-work",
-        "title": "Trabalho Focado (Deep Work)",
-        "author": "Cal Newport",
-        "note": "Métodos para sustentar atenção contínua sem fragmentação digital.",
-        "url": "https://www.amazon.com/dp/1455586692?tag=dopabrain-20"
-      },
-      {
-        "id": "pomodoro-technique",
-        "title": "A Técnica Pomodoro",
-        "author": "Francesco Cirillo",
-        "note": "O guia original por trás dos ciclos cronometrados de foco e pausa.",
-        "url": "https://www.amazon.com/dp/1524760706?tag=dopabrain-20"
-      }
-    ]
-  },
-  "accessibility": {
-    "skipToMain": "Ir para o conteúdo principal"
-  },
-  "nextStep": {
-    "label": "Próximo passo recomendado",
-    "title": "Teste de Estresse e Plano 7 Dias",
-    "desc": "Avalie seu equilíbrio de estresse em 5 áreas e monte um plano gratuito de 7 dias.",
-    "cta": "Fazer Teste de Estresse →"
-  },
-  "head": {
-    "title": "Cronômetro Pomodoro | DopaBrain",
-    "description": "Cronômetro de produtividade. Grátis no navegador e sem cadastro."
-  }
+ "meta": {
+  "title": "Cronômetro Pomodoro | DopaBrain",
+  "description": "Um cronômetro em que uma tartaruga caminha enquanto você faz uma coisa só."
+ },
+ "app": {
+  "title": "Cronômetro Pomodoro",
+  "lead": "Escolha uma única coisa e fique nela até a tartaruga atravessar a colina.",
+  "task": "No que você vai trabalhar? Pode deixar vazio",
+  "start": "Iniciar",
+  "pause": "Pausar",
+  "resume": "Retomar",
+  "stop": "Parar por aqui",
+  "paused": "Pausado",
+  "noise": "Som de fundo",
+  "saved": "Seu registro fica neste navegador. O tempo continua mesmo se você fechar a página."
+ },
+ "run": {
+  "endFocus": "Pausa às {time}",
+  "endRest": "Descanso até {time}",
+  "doneFocus": "Você se concentrou por {m} minutos!",
+  "rest": "Descansar {m} minutos",
+  "skip": "Continuar sem pausa",
+  "doneRest": "A pausa acabou",
+  "nextFocus": "Começar o próximo foco"
+ },
+ "log": {
+  "today": "O que você fez hoje",
+  "total": "{n} blocos de foco, {m} minutos no total",
+  "focus": "Foco",
+  "week": "Minutos de foco nos últimos 7 dias"
+ },
+ "set": {
+  "title": "Configurações",
+  "preset": "Foco e pausa (minutos)",
+  "work": "Tempo de trabalho (minutos)",
+  "rest": "Tempo de pausa (minutos)",
+  "long": "Tempo de pausa longa (minutos)",
+  "rounds": "Ciclos antes da pausa longa",
+  "notify": "Ativar notificações",
+  "sound": "Som de conclusão",
+  "auto": "Iniciar o próximo tempo sozinho",
+  "awake": "Manter a tela ligada durante o foco",
+  "blocked": "As notificações deste site estão desativadas no seu navegador."
+ },
+ "tip": {
+  "title": "Experimente na pausa",
+  "list": [
+   "Olhe para o ponto mais distante pela janela.",
+   "Levante e gire os ombros dez vezes.",
+   "Beba um copo de água devagar.",
+   "Inspire contando até quatro e solte contando até seis.",
+   "Dê uma volta pelo cômodo.",
+   "Esfregue as mãos e coloque-as mornas sobre os olhos.",
+   "Tire da mesa uma coisa de que não precisa.",
+   "Ouça uma música de que você gosta."
+  ]
+ },
+ "faq": {
+  "q1": "Precisa ser 25 minutos?",
+  "a1": "Não. 25 minutos foi a duração que Francesco Cirillo escolheu ao criar o método. Se 15 ou 50 funcionar melhor, use isso.",
+  "q2": "Como funciona o método Pomodoro?",
+  "a2": "Escolha uma tarefa e faça só ela até o tempo tocar. Descanse um pouco e recomece. Depois de quatro rodadas, faça uma pausa maior."
+ },
+ "share": {
+  "button": "Compartilhar este cronômetro",
+  "copied": "Copiado!",
+  "error": "O link não foi copiado. Copie o endereço do navegador."
+ },
+ "next": {
+  "title": "Para a sua pausa",
+  "noise": "Player de Ruído Branco",
+  "noiseLine": "Sons para foco e sono",
+  "tarot": "Leitura Diária de Tarô",
+  "animal": "Teste de Personalidade Animal",
+  "detox": "Timer de Detox Digital"
+ },
+ "books": {
+  "title": "Leituras sobre Foco Profundo",
+  "note": "Contém links de indicação que apoiam as ferramentas gratuitas da DopaBrain.",
+  "list": [
+   {
+    "title": "Trabalho Focado (Deep Work)",
+    "author": "Cal Newport",
+    "line": "Métodos para sustentar atenção contínua sem fragmentação digital."
+   },
+   {
+    "title": "A Técnica Pomodoro",
+    "author": "Francesco Cirillo",
+    "line": "O guia original por trás dos ciclos cronometrados de foco e pausa."
+   }
+  ]
+ },
+ "ui": {
+  "skip": "Pular para o conteúdo",
+  "theme": "Alternar claro e escuro",
+  "lang": "Mudar idioma",
+  "home": "DopaBrain Início"
+ }
 }
